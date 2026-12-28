@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Natural Dyes Light (Hanok Granite & Hanji) Changsal & 6-Dye Medallion -->
+  <rect x="8" y="8" width="144" height="144" rx="22" fill="#E4DFD5" stroke="#BDB6A9" stroke-width="2"/>
+  <rect x="14" y="14" width="132" height="132" rx="18" fill="#F5F1E8" stroke="#D99B16" stroke-width="2.5"/>
+  <!-- Changsal geometric crossbars -->
+  <line x1="80" y1="22" x2="80" y2="138" stroke="#D2CBBF" stroke-width="3"/>
+  <line x1="22" y1="80" x2="138" y2="80" stroke="#D2CBBF" stroke-width="3"/>
+  <line x1="36" y1="36" x2="124" y2="124" stroke="#E5DFD4" stroke-width="2"/>
+  <line x1="124" y1="36" x2="36" y2="124" stroke="#E5DFD4" stroke-width="2"/>
+  <!-- 6 natural dye petals/tiles arranged symmetrically -->
+  <circle cx="80" cy="48" r="14" fill="#2C5770" stroke="#F5F1E8" stroke-width="1.5"/>
+  <circle cx="80" cy="112" r="14" fill="#8E2426" stroke="#F7EFEA" stroke-width="1.5"/>
+  <circle cx="48" cy="80" r="13" fill="#A64F0E" stroke="#FAF5EC" stroke-width="1.5"/>
+  <circle cx="112" cy="80" r="13" fill="#2E6B57" stroke="#F5F1E8" stroke-width="1.5"/>
+  <rect x="44" y="44" width="14" height="14" rx="3" transform="rotate(45 51 51)" fill="#7C6352" stroke="#D8CEC0" stroke-width="1.2"/>
+  <rect x="102" y="102" width="14" height="14" rx="3" transform="rotate(45 109 109)" fill="#7C6352" stroke="#D8CEC0" stroke-width="1.2"/>
+  <!-- Center Sophora Gold diamond knot -->
+  <polygon points="80,66 94,80 80,94 66,80" fill="#D99B16" stroke="#26211D" stroke-width="2"/>
+  <polygon points="80,73 87,80 80,87 73,80" fill="#F5F1E8"/>
+</svg>

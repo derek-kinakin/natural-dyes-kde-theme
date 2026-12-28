@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Natural Dyes Theme"
+            }
+        ],
+        "Description": "Korean natural dyes dark desktop theme combining warm Hanok Walnut surfaces, Indigo & Sappan Whistler borders, smooth Plastique 3D depth, and Balanced Craft 6-dye accents",
+        "EnabledByDefault": true,
+        "Id": "org.naturaldyes.dark.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Natural Dyes Dark",
+        "Version": "0.1.0"
+    }
+}

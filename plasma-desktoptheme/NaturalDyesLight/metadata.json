@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Natural Dyes Theme"
+            }
+        ],
+        "Description": "Natural Dyes Light (Hanok Granite & Hanji) — Smooth Plastique 3D panels with Balanced Craft 6-dye accents for KDE Plasma 6",
+        "EnabledByDefault": true,
+        "Id": "NaturalDyesLight",
+        "License": "GPL-2.0-or-later",
+        "Name": "Natural Dyes Light",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

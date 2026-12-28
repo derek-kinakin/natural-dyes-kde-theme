@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Natural Dyes Theme"
+            }
+        ],
+        "Description": "Natural Dyes Dark (Hanok Walnut) — Smooth Plastique 3D panels with Balanced Craft 6-dye accents for KDE Plasma 6",
+        "EnabledByDefault": true,
+        "Id": "NaturalDyesDark",
+        "License": "GPL-2.0-or-later",
+        "Name": "Natural Dyes Dark",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

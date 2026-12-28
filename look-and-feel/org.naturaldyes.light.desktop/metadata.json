@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Natural Dyes Theme"
+            }
+        ],
+        "Description": "Korean natural dyes light desktop theme combining Hanok Granite & Hanji surfaces, Indigo & Sappan Whistler borders, smooth Plastique 3D depth, and Balanced Craft 6-dye accents",
+        "EnabledByDefault": true,
+        "Id": "org.naturaldyes.light.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Natural Dyes Light",
+        "Version": "0.1.0"
+    }
+}

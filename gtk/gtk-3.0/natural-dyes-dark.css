@@ -1,0 +1,169 @@
+/* Natural Dyes Dark (Hanok Walnut) — GTK 3 theme overrides
+ * Smooth Plastique 3D bevels with Balanced Craft 6-dye accents.
+ * Zero pure white, pure black, or neutral grey.
+ */
+
+@define-color theme_bg_color #3B3530;
+@define-color theme_fg_color #F2ECE0;
+@define-color theme_base_color #2D2824;
+@define-color theme_text_color #F2ECE0;
+@define-color theme_selected_bg_color #33607A;
+@define-color theme_selected_fg_color #F5F1E8;
+@define-color theme_unfocused_bg_color #3B3530;
+@define-color theme_unfocused_fg_color #C6BDB0;
+@define-color theme_unfocused_base_color #342E2A;
+@define-color theme_unfocused_text_color #F2ECE0;
+@define-color theme_unfocused_selected_bg_color #443B34;
+@define-color theme_unfocused_selected_fg_color #F2ECE0;
+@define-color borders #524A42;
+@define-color unfocused_borders #524A42;
+@define-color insensitive_bg_color #463F39;
+@define-color insensitive_fg_color #968D81;
+@define-color warning_color #EDA253;
+@define-color error_color #F28A86;
+@define-color success_color #74BD9F;
+
+window,
+.background {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+headerbar,
+.titlebar {
+    background-image: linear-gradient(to bottom, #413A34, #463F39);
+    border-bottom: 1px solid #E3AA24;
+    color: @theme_fg_color;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+    background-image: linear-gradient(to bottom, #463533, #3E2F2D);
+    border-bottom-color: #802B2D;
+    color: #e6d9d5;
+}
+
+button {
+    background-image: linear-gradient(to bottom, #554D45, #48413A 54%, #36312C);
+    border: 1px solid #1D1916;
+    border-radius: 3px;
+    color: @theme_fg_color;
+    box-shadow: inset 0 1px 0 rgba(100, 91, 82, 0.55), inset 0 -1px 0 rgba(29, 25, 22, 0.38);
+}
+
+button:hover {
+    border-color: #E38D38;
+    box-shadow: inset 0 1px 0 rgba(100, 91, 82, 0.55), 0 0 0 1px rgba(227, 141, 56, 0.25);
+}
+
+button:active,
+button:checked {
+    background-image: linear-gradient(to bottom, #36312C, #48413A 55%, #554D45);
+    border-color: #33607A;
+    color: @theme_fg_color;
+    box-shadow: inset 0 1px 2px rgba(24, 20, 17, 0.34);
+}
+
+button.suggested-action {
+    background-image: linear-gradient(to bottom, #43738F, #33607A 54%, #22455A);
+    border-color: #22455A;
+    color: #F5F1E8;
+}
+
+button.destructive-action {
+    background-image: linear-gradient(to bottom, #9A3D3F, #802B2D 54%, #5E1C1E);
+    border-color: #5E1C1E;
+    color: #F2E9E4;
+}
+
+entry,
+spinbutton > text {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+    border: 1px solid #1D1916;
+    border-radius: 3px;
+    padding-left: 5px;
+    padding-right: 5px;
+    box-shadow: inset 0 1px 2px rgba(24, 20, 17, 0.34);
+}
+
+entry:focus,
+spinbutton:focus-within > text {
+    border-color: #D97C26;
+    box-shadow: inset 0 1px 2px rgba(24, 20, 17, 0.34), 0 0 0 1px rgba(217, 124, 38, 0.36);
+}
+
+checkbutton check:checked,
+radiobutton radio:checked,
+switch:checked {
+    background-image: linear-gradient(to bottom, #509A80, #367A63 55%, #255746);
+    border-color: #255746;
+    color: #F5F1E8;
+}
+
+progressbar progress {
+    background-image: linear-gradient(to right, #A45011, #F2C446);
+    border-radius: 2px;
+}
+
+progressbar trough,
+scale trough {
+    background-color: #322C28;
+    border: 1px solid #1D1916;
+    border-radius: 3px;
+}
+
+scale highlight {
+    background-image: linear-gradient(to right, #A45011, #E38D38);
+    border-radius: 2px;
+}
+
+notebook > header > tabs > tab:checked {
+    background-color: #3B3530;
+    border-top: 3px solid #E3AA24;
+    color: #F2ECE0;
+}
+
+tooltip,
+tooltip.background {
+    background-color: #4B433C;
+    color: #F2ECE0;
+    border: 1px solid #1D1916;
+    border-left: 3px solid #E3AA24;
+    border-radius: 3px;
+}
+
+selection,
+*:selected {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+*:selected:backdrop,
+row:selected:backdrop,
+treeview.view:selected:backdrop {
+    background-color: @theme_unfocused_selected_bg_color;
+    color: @theme_unfocused_selected_fg_color;
+}
+
+scrollbar trough {
+    background-color: #322C28;
+    border: 1px solid #524A42;
+    min-width: 16px;
+    min-height: 16px;
+}
+
+scrollbar slider {
+    background-image: linear-gradient(to right, #554D45, #48413A 52%, #36312C);
+    border: 1px solid #1D1916;
+    border-radius: 2px;
+}
+
+scrollbar slider:hover {
+    border-color: #E38D38;
+}
+
+scrollbar slider:active {
+    background-color: #33607A;
+    border-color: #22455A;
+}
