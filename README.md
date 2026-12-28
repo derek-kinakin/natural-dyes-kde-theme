@@ -34,9 +34,9 @@ A dual-variant (**Light & Dark**) desktop theme suite for **KDE Plasma 6** inspi
 1. **Color Schemes** (`color-scheme/NaturalDyes{Light,Dark}.colors`)
 2. **KWin QML Window Decoration** (`window-decoration/kwin_decoration_natural_dyes/`)
    - Dynamically reads `[WM]` colors so one decoration serves both Light & Dark.
-   - Two-zone Whistler-inspired titlebar with toggleable **`2px` Sophora gold** inlay hairline (`1px` Gallnut inactive).
-   - **Sculpted 3D Plastique caption buttons** with 3-stop raised bevels, Onion Skin/Sophora hover rim, Sappan crimson close hover, and inverted pressed bevel.
-   - **3 selectable transition motifs** (*Window Decorations → Configure*): **Hanok Lattice (`창살`)** *(default)*, **Whistler Silk Block Scatter**, and **Clean Gradient (Inlay only)**.
+   - Two-zone natural-dye titlebar with a deeper right zone and **optional** Sophora gold bottom inlay hairline (off by default).
+   - **Low-profile Plastik/Washi caption buttons** blended flush into the titlebar with warm Sophora hover rim, Sappan crimson close hover, and subtle recessed pressed state.
+   - **Dancheong multi-color banded separators** (*Window Decorations → Configure*): **Sub-Vertical Silk Ribbons (`색동`)** *(default, Balanced Natural Dyes palette)*, **Sweeping Ribbon Arcs**, **Stepped Chevron & Pearl Scallops**, or **None**.
 3. **Kvantum 1.1.6 Widget Styles** (`kvantum/NaturalDyes{Light,Dark}/`)
    - `NaturalDyesLight` derived from `KvOxygen`; `NaturalDyesDark` derived from `KvDark`.
    - `16px` non-overlay arrow scrollbars with 3×3 embossed grip dots, `5px` horizontal input padding, attached active tabs, `14px` progress bars, and `21`-element Sophora-edged tooltips.

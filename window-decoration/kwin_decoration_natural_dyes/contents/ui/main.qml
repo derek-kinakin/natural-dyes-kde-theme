@@ -1,10 +1,11 @@
 /*
-    Natural Dyes (Plastique 3D) KWin QML Window Decoration.
-    - Active titlebar: Indigo two-zone Whistler gradient + 2px Sophora gold bottom inlay
-    - Inactive titlebar: Sappan two-zone Whistler gradient + 1px Gallnut bottom inlay
-    - Selectable transition motif: Hanok Lattice (창살, default), Whistler Silk Scatter, or Clean Inlay
-    - Sculpted 3D Plastique raised bevel caption buttons with Sappan close hover
-    - Colored beveled window borders and soft warm-walnut drop shadow
+    Natural Dyes (Washi / Plastik Low-Profile + Dancheong Ribbons) KWin QML Window Decoration.
+    - Active titlebar: Indigo two-zone gradient (deeper right zone)
+    - Inactive titlebar: Sappan two-zone gradient (deeper right zone)
+    - Transition separator: Sub-Vertical Silk Ribbons (색동, default) using Balanced Natural Dyes
+      band palette; Sweeping Ribbon Arcs and Stepped Chevron & Pearl Scallops also selectable
+    - Low-profile, flush titlebar-blended caption buttons (matching Plastik / Washi Watercolor)
+    - Optional Sophora gold bottom inlay hairline (off by default)
     Works dynamically with both NaturalDyesLight and NaturalDyesDark via [WM] colors.
 */
 import QtQuick
@@ -26,8 +27,8 @@ Decoration {
     property int borderSize: decorationSettings.borderSize
     property int titleAlignment: Text.AlignLeft
     property bool coloredBorder: true
-    property string motifMode: "hanokLattice"
-    property bool showSophoraInlay: true
+    property string motifMode: "silkRibbons"
+    property bool showSophoraInlay: false
     property bool showDropShadow: true
     property bool animateButtons: true
     property int animationDuration: 0
@@ -35,28 +36,26 @@ Decoration {
     property color titleBarColor: options.titleBarColor
     property color titleBarBlendColor: options.titleBarBlendColor
 
-    // Two-zone light-left -> dark-right natural dye titlebar tones
+    // Two-zone light-left -> noticeably deeper right dye titlebar tones
     readonly property color titleLeftStart: root.titleBarBlendColor
     readonly property color titleLeftEnd: Qt.tint(
         root.titleBarBlendColor,
         Qt.rgba(root.titleBarColor.r, root.titleBarColor.g, root.titleBarColor.b, 0.35)
     )
-    readonly property color titleMidTone: root.titleBarColor
-    readonly property color titleRightStart: Qt.darker(root.titleBarColor, 1.14)
-    readonly property color titleRightEnd: Qt.darker(root.titleBarColor, 1.32)
+    readonly property color titleRightStart: Qt.darker(root.titleBarColor, 1.28)
+    readonly property color titleRightEnd: Qt.darker(root.titleBarColor, 1.50)
 
     // Natural Dyes non-neutral accent constants
     readonly property color hanjiHighlight: "#F6F2E9"
     readonly property color walnutShadow: "#181411"
     readonly property color sophoraInlay: "#D99B16"
-    readonly property color sophoraBright: "#E3AA24"
     readonly property color gallnutInlay: "#A88D7A"
 
     readonly property color borderBaseColor: root.coloredBorder
         ? root.titleBarColor
         : colorHelper.background(decoration.client.active)
     readonly property bool drawShadow: root.showDropShadow && !decoration.client.maximized
-    readonly property int buttonSize: Math.max(19, Math.round(caption.implicitHeight + 5))
+    readonly property int buttonSize: Math.max(18, Math.round(caption.implicitHeight + 4))
 
     Behavior on titleBarColor {
         enabled: root.animationDuration > 0
@@ -141,19 +140,24 @@ Decoration {
             root.titleAlignment = Text.AlignLeft;
         }
         root.coloredBorder = decoration.readConfig("coloredBorder", true);
-        var useLattice = decoration.readConfig("motifHanokLattice", true);
-        var useWhistler = decoration.readConfig("motifWhistler", false);
-        var useClean = decoration.readConfig("motifCleanInlay", false);
+
+        var useSilk = decoration.readConfig("motifSilkRibbons", true);
+        var useSweeping = decoration.readConfig("motifSweepingArcs", false);
+        var useChevron = decoration.readConfig("motifSteppedChevron", false);
+        var useClean = decoration.readConfig("motifClean", false);
         if (useClean) {
-            root.motifMode = "cleanInlay";
-        } else if (useWhistler) {
-            root.motifMode = "whistler";
-        } else if (useLattice) {
-            root.motifMode = "hanokLattice";
+            root.motifMode = "clean";
+        } else if (useChevron) {
+            root.motifMode = "steppedChevron";
+        } else if (useSweeping) {
+            root.motifMode = "sweepingArcs";
+        } else if (useSilk) {
+            root.motifMode = "silkRibbons";
         } else {
-            root.motifMode = "hanokLattice";
+            root.motifMode = "silkRibbons";
         }
-        root.showSophoraInlay = decoration.readConfig("showSophoraInlay", true);
+
+        root.showSophoraInlay = decoration.readConfig("showSophoraInlay", false);
         root.showDropShadow = decoration.readConfig("showDropShadow", true);
         root.animateButtons = decoration.readConfig("animateButtons", true);
         root.animationDuration = (decoration.animationsSupported && root.animateButtons) ? 120 : 0;
@@ -265,18 +269,10 @@ Decoration {
         // Titlebar container
         Rectangle {
             id: topBar
-            readonly property real normalHeight: titleRow.normalHeight + 5
-            readonly property real maximizedHeight: titleRow.maximizedHeight + 3
-            readonly property int mosaicRows: 5
-            readonly property int mosaicCols: 10
-            readonly property int cellWidth: Math.max(5, Math.round(topBar.height / topBar.mosaicRows))
-            readonly property int mosaicWidth: topBar.mosaicCols * topBar.cellWidth
-            readonly property int latticeWidth: Math.max(66, Math.round(topBar.height * 2.8))
-            readonly property real splitX: hanokLattice.visible
-                ? (hanokLattice.x + hanokLattice.width * 0.5)
-                : (whistlerBlocks.visible
-                    ? (whistlerBlocks.x + whistlerBlocks.width * 0.5)
-                    : (topBar.width * 0.60))
+            readonly property real normalHeight: titleRow.normalHeight + 4
+            readonly property real maximizedHeight: titleRow.maximizedHeight + 2
+            readonly property real sepWidth: Math.round(topBar.height * (116.0 / 28.0))
+            readonly property real splitX: topBar.width * 0.62
 
             height: decoration.client.maximized ? maximizedHeight : normalHeight
             anchors {
@@ -290,11 +286,13 @@ Decoration {
             color: root.titleLeftStart
             clip: true
 
-            // Left titlebar zone (lighter dye wash)
+            // Left titlebar zone (seamless join into separator x=0)
             Rectangle {
                 id: titleLeftZone
                 x: 0
-                width: Math.max(0, topBar.splitX)
+                width: dancheongSeparator.visible
+                    ? Math.max(0, dancheongSeparator.x + 1)
+                    : Math.max(0, topBar.splitX)
                 anchors {
                     top: parent.top
                     bottom: parent.bottom
@@ -306,11 +304,13 @@ Decoration {
                 }
             }
 
-            // Right titlebar zone (deeper dye shade)
+            // Right titlebar zone (deeper dye shade, seamless join from separator x=116)
             Rectangle {
                 id: titleRightZone
-                x: topBar.splitX
-                width: Math.max(0, parent.width - topBar.splitX)
+                x: dancheongSeparator.visible
+                    ? Math.max(0, dancheongSeparator.x + dancheongSeparator.width - 1)
+                    : topBar.splitX
+                width: Math.max(0, parent.width - x)
                 anchors {
                     top: parent.top
                     bottom: parent.bottom
@@ -322,18 +322,18 @@ Decoration {
                 }
             }
 
-            // Motif 1 (Default): Korean Hanok Lattice (창살 / changsal) geometric fretwork divider
+            // Dancheong Multi-Color Banded Separator Graphic (Option C: Silk Ribbons default)
             Canvas {
-                id: hanokLattice
-                visible: root.motifMode === "hanokLattice" && topBar.width > 240
-                width: topBar.latticeWidth
+                id: dancheongSeparator
+                visible: root.motifMode !== "clean" && topBar.width > 240
+                width: topBar.sepWidth
                 anchors {
                     top: parent.top
                     bottom: parent.bottom
                     right: parent.right
-                    rightMargin: Math.max(rightButtonGroup.width + 18, Math.round(topBar.width * 0.14))
+                    rightMargin: Math.max(rightButtonGroup.width + 14, Math.round(topBar.width * 0.11))
                 }
-                antialiasing: false
+                antialiasing: true
                 renderTarget: Canvas.Image
 
                 onPaint: {
@@ -341,178 +341,212 @@ Decoration {
                     ctx.reset();
                     ctx.clearRect(0, 0, width, height);
 
-                    var cols = 6;
-                    var rows = 3;
-                    var cellW = width / cols;
-                    var cellH = height / rows;
+                    var sx = width / 116.0;
+                    var sy = height / 28.0;
                     var isAct = decoration.client.active;
 
-                    var barColor = Qt.darker(root.titleBarColor, 1.42);
-                    var lightBar = Qt.tint(root.titleBarBlendColor, Qt.rgba(root.hanjiHighlight.r, root.hanjiHighlight.g, root.hanjiHighlight.b, 0.35));
-                    var inlay = isAct ? root.sophoraBright : root.gallnutInlay;
+                    // Balanced Natural Dyes band palette (zero pure white/black/neutral grey)
+                    var p = isAct ? {
+                        b1: "#2E6B57", // Dancheong Pine
+                        b2: "#E3AA24", // Sophora Gold
+                        b3: "#C86D22", // Onion Skin
+                        b4: "#9A3D3F", // Sappan Crimson
+                        b5: "#9C8472", // Gallnut
+                        ink: "#1E262B",
+                        chalk: "#F5F1E8",
+                        dot: "#F5F1E8",
+                        alpha: 0.94
+                    } : {
+                        b1: "#7C6352", // Gallnut
+                        b2: "#C99532", // Muted Sophora
+                        b3: "#A85D2B", // Soft Onion
+                        b4: "#705378", // Plum
+                        b5: "#466E7C", // Muted Indigo-teal
+                        ink: "#361D1E",
+                        chalk: "#F2E9E4",
+                        dot: "#F2E9E4",
+                        alpha: 0.80
+                    };
 
-                    function rgba(c, a) {
-                        return "rgba(" + Math.round(c.r * 255) + "," + Math.round(c.g * 255) + "," + Math.round(c.b * 255) + "," + a + ")";
+                    function cssColor(c) {
+                        return "rgb(" + Math.round(c.r * 255) + "," + Math.round(c.g * 255) + "," + Math.round(c.b * 255) + ")";
                     }
-
-                    // Draw stepped Korean changsal horizontal & vertical lattice bars fading at left/right edges
-                    for (var r = 0; r < rows; r++) {
-                        for (var c = 0; c < cols; c++) {
-                            var cx = Math.round(c * cellW);
-                            var cy = Math.round(r * cellH);
-                            var cw = Math.round((c + 1) * cellW) - cx;
-                            var ch = Math.round((r + 1) * cellH) - cy;
-                            var centerDist = Math.abs((c + 0.5) - cols / 2) / (cols / 2);
-                            var fade = Math.max(0.18, 1.0 - centerDist * 0.72);
-
-                            // Alternating translucent fill panes to echo papered changsal windows
-                            if ((r + c) % 2 === 0 && c >= 1 && c <= 4) {
-                                ctx.fillStyle = rgba(c >= 3 ? root.titleRightStart : root.titleLeftEnd, (isAct ? 0.24 : 0.20) * fade);
-                                ctx.fillRect(cx + 1, cy + 1, cw - 2, ch - 2);
-                            }
-
-                            // Skip outermost corner bars for an organic stepped silhouette
-                            if ((c === 0 && r === 0) || (c === cols - 1 && r === rows - 1)) {
-                                continue;
-                            }
-
-                            // Dark lattice rib frame
-                            ctx.strokeStyle = rgba(barColor, (isAct ? 0.50 : 0.42) * fade);
-                            ctx.lineWidth = 1;
-                            ctx.strokeRect(cx + 0.5, cy + 0.5, cw - 1, ch - 1);
-
-                            // Delicate diagonal inner fret on center columns
-                            if (c === 2 || c === 3) {
-                                ctx.strokeStyle = rgba(lightBar, (isAct ? 0.36 : 0.26) * fade);
-                                ctx.beginPath();
-                                if ((r + c) % 2 === 0) {
-                                    ctx.moveTo(cx + 2, cy + ch - 2);
-                                    ctx.lineTo(cx + cw - 2, cy + 2);
-                                } else {
-                                    ctx.moveTo(cx + 2, cy + 2);
-                                    ctx.lineTo(cx + cw - 2, cy + ch - 2);
-                                }
-                                ctx.stroke();
-                            }
+                    function poly(pts, fill, alpha) {
+                        ctx.save();
+                        if (alpha !== undefined) {
+                            ctx.globalAlpha = ctx.globalAlpha * alpha;
                         }
+                        ctx.fillStyle = fill;
+                        ctx.beginPath();
+                        ctx.moveTo(pts[0][0], pts[0][1]);
+                        for (var i = 1; i < pts.length; i++) {
+                            ctx.lineTo(pts[i][0], pts[i][1]);
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                    function line(x1, y1, x2, y2, stroke, lw, alpha) {
+                        ctx.save();
+                        ctx.globalAlpha = ctx.globalAlpha * alpha;
+                        ctx.strokeStyle = stroke;
+                        ctx.lineWidth = lw;
+                        ctx.beginPath();
+                        ctx.moveTo(x1, y1);
+                        ctx.lineTo(x2, y2);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                    function dot(cx, cy, r, fill, alpha) {
+                        ctx.save();
+                        ctx.globalAlpha = ctx.globalAlpha * alpha;
+                        ctx.fillStyle = fill;
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
                     }
 
-                    // Crisp Sophora gold / Gallnut diamond knots at central intersections
-                    var knotRows = [1, 2];
-                    var knotCols = [2, 3, 4];
-                    for (var kr = 0; kr < knotRows.length; kr++) {
-                        for (var kc = 0; kc < knotCols.length; kc++) {
-                            var kx = Math.round(knotCols[kc] * cellW);
-                            var ky = Math.round(knotRows[kr] * cellH);
-                            var isCenter = (knotCols[kc] === 3);
-                            var rad = isCenter ? 2.6 : 1.9;
-                            ctx.fillStyle = rgba(inlay, isAct ? (isCenter ? 0.88 : 0.56) : (isCenter ? 0.65 : 0.40));
+                    ctx.save();
+                    ctx.scale(sx, sy);
+
+                    // Seamless left base fill
+                    ctx.fillStyle = cssColor(root.titleLeftEnd);
+                    ctx.fillRect(0, 0, 116, 28);
+
+                    if (root.motifMode === "sweepingArcs") {
+                        // Option A: Dancheong Sweeping Ribbon Arcs (빛단청)
+                        ctx.fillStyle = cssColor(root.titleRightStart);
+                        ctx.beginPath();
+                        ctx.moveTo(74, 0);
+                        ctx.bezierCurveTo(90, 6, 98, 16, 108, 28);
+                        ctx.lineTo(116, 28);
+                        ctx.lineTo(116, 0);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        ctx.globalAlpha = p.alpha;
+                        function arcBand(xa, xb, fill) {
+                            ctx.fillStyle = fill;
                             ctx.beginPath();
-                            ctx.moveTo(kx, ky - rad);
-                            ctx.lineTo(kx + rad, ky);
-                            ctx.lineTo(kx, ky + rad);
-                            ctx.lineTo(kx - rad, ky);
+                            ctx.moveTo(xa, 0);
+                            ctx.bezierCurveTo(xa + 16, 6, xa + 24, 16, xa + 34, 28);
+                            ctx.lineTo(xb + 34, 28);
+                            ctx.bezierCurveTo(xb + 24, 16, xb + 16, 6, xb, 0);
                             ctx.closePath();
                             ctx.fill();
                         }
+                        function arcLine(x0, stroke, lw, a) {
+                            ctx.save();
+                            ctx.globalAlpha = ctx.globalAlpha * a;
+                            ctx.strokeStyle = stroke;
+                            ctx.lineWidth = lw;
+                            ctx.beginPath();
+                            ctx.moveTo(x0, 0);
+                            ctx.bezierCurveTo(x0 + 16, 6, x0 + 24, 16, x0 + 34, 28);
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+                        arcBand(61, 74, p.b1);
+                        arcBand(50, 61, p.b2);
+                        arcBand(39, 50, p.b3);
+                        arcBand(27, 39, p.b4);
+                        arcBand(16, 27, p.b5);
+                        arcLine(16, p.chalk, 0.9, 0.72);
+                        arcLine(27, p.ink, 0.8, 0.75);
+                        arcLine(39, p.ink, 0.8, 0.75);
+                        arcLine(50, p.chalk, 0.7, 0.62);
+                        arcLine(61, p.ink, 0.85, 0.78);
+                        arcLine(74, p.chalk, 0.85, 0.68);
+                        dot(88.5, 5.5, 1.25, p.dot, 0.88);
+                        dot(99.5, 14.5, 1.25, p.dot, 0.88);
+                        dot(108.5, 23.5, 1.15, p.dot, 0.80);
+                    } else if (root.motifMode === "steppedChevron") {
+                        // Option B: Stepped Dancheong Chevron & Pearl Scallops (운문)
+                        poly([[72, -2], [88, 5], [103, 14], [88, 23], [72, 30], [116, 30], [116, -2]], cssColor(root.titleRightStart));
+
+                        ctx.globalAlpha = p.alpha;
+                        function chevBand(la, lb, fill) {
+                            var ma = la + 17, tipa = la + 34;
+                            var mb = lb + 16, tipb = lb + 31;
+                            poly([
+                                [la, -2], [ma, 5], [tipa, 14], [ma, 23], [la, 30],
+                                [lb, 30], [mb, 23], [tipb, 14], [mb, 5], [lb, -2]
+                            ], fill);
+                        }
+                        function chevLine(x0, dx1, dx2, stroke, lw, a) {
+                            ctx.save();
+                            ctx.globalAlpha = ctx.globalAlpha * a;
+                            ctx.strokeStyle = stroke;
+                            ctx.lineWidth = lw;
+                            ctx.beginPath();
+                            ctx.moveTo(x0, -2);
+                            ctx.lineTo(x0 + dx1, 5);
+                            ctx.lineTo(x0 + dx2, 14);
+                            ctx.lineTo(x0 + dx1, 23);
+                            ctx.lineTo(x0, 30);
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+                        chevBand(58, 72, p.b1);
+                        chevBand(46, 58, p.b2);
+                        chevBand(35, 46, p.b3);
+                        chevBand(23, 35, p.b4);
+                        chevBand(12, 23, p.b5);
+                        chevLine(12, 16, 32, p.chalk, 0.9, 0.72);
+                        chevLine(23, 17, 33, p.ink, 0.85, 0.78);
+                        chevLine(35, 16, 33, p.ink, 0.85, 0.78);
+                        chevLine(46, 17, 34, p.chalk, 0.75, 0.62);
+                        chevLine(58, 17, 34, p.ink, 0.85, 0.80);
+                        chevLine(72, 16, 31, p.chalk, 0.95, 0.75);
+                        dot(80, 4.2, 1.25, p.dot, 0.90);
+                        dot(96, 14, 1.40, p.dot, 0.92);
+                        dot(80, 23.8, 1.25, p.dot, 0.90);
+                        poly([[34, 14], [29, 11], [24, 14], [29, 17]], p.b2, 0.88);
+                    } else {
+                        // Option C (Default): Sub-Vertical Silk Ribbons (색동)
+                        poly([[82, 0], [116, 0], [116, 28], [73, 28]], cssColor(root.titleRightStart));
+
+                        ctx.globalAlpha = p.alpha;
+                        // Narrow lead & trail pinstripe echoes
+                        poly([[24, 0], [28, 0], [19, 28], [15, 28]], p.b1, 0.82);
+                        // 5 core Balanced Craft natural-dye silk ribbons
+                        poly([[32, 0], [44, 0], [35, 28], [23, 28]], p.b5); // Gallnut
+                        poly([[44, 0], [56, 0], [47, 28], [35, 28]], p.b4); // Sappan
+                        poly([[56, 0], [64, 0], [55, 28], [47, 28]], p.b3); // Onion Skin
+                        poly([[64, 0], [70, 0], [61, 28], [55, 28]], p.b2); // Sophora Gold
+                        poly([[70, 0], [82, 0], [73, 28], [61, 28]], p.b1); // Dancheong Pine
+                        poly([[86, 0], [89.5, 0], [80.5, 28], [77, 28]], p.b2, 0.86);
+
+                        // Crisp dark ink (먹선) & warm hanji chalk (분선) hairlines
+                        line(32, 0, 23, 28, p.chalk, 0.9, 0.72);
+                        line(44, 0, 35, 28, p.ink, 0.85, 0.78);
+                        line(56, 0, 47, 28, p.ink, 0.85, 0.78);
+                        line(64, 0, 55, 28, p.chalk, 0.75, 0.65);
+                        line(70, 0, 61, 28, p.ink, 0.8, 0.78);
+                        line(82, 0, 73, 28, p.chalk, 0.9, 0.75);
                     }
+
+                    ctx.restore();
                 }
 
                 onWidthChanged: requestPaint()
                 onHeightChanged: requestPaint()
                 Connections {
                     target: root
-                    function onTitleBarColorChanged() { hanokLattice.requestPaint(); }
-                    function onTitleBarBlendColorChanged() { hanokLattice.requestPaint(); }
-                    function onMotifModeChanged() { hanokLattice.requestPaint(); }
+                    function onTitleBarColorChanged() { dancheongSeparator.requestPaint(); }
+                    function onTitleBarBlendColorChanged() { dancheongSeparator.requestPaint(); }
+                    function onMotifModeChanged() { dancheongSeparator.requestPaint(); }
                 }
             }
 
-            // Motif 2: Whistler translucent silk pixel-block scatter across the seam
-            Item {
-                id: whistlerBlocks
-                visible: root.motifMode === "whistler" && topBar.width > 200
-                width: topBar.mosaicWidth
-                anchors {
-                    top: parent.top
-                    bottom: parent.bottom
-                    right: parent.right
-                    rightMargin: Math.max(rightButtonGroup.width + 20, Math.round(topBar.width * 0.16))
-                }
-
-                Repeater {
-                    model: [
-                        { row: 0, col: 1, kind: "highlight", a: 0.18 },
-                        { row: 0, col: 3, kind: "mid",       a: 0.82 },
-                        { row: 0, col: 4, kind: "dark",      a: 0.90 },
-                        { row: 0, col: 5, kind: "light",     a: 0.84 },
-                        { row: 0, col: 6, kind: "mid",       a: 0.78 },
-                        { row: 0, col: 8, kind: "deep",      a: 0.55 },
-                        { row: 1, col: 0, kind: "mid",       a: 0.35 },
-                        { row: 1, col: 2, kind: "mid",       a: 0.68 },
-                        { row: 1, col: 3, kind: "dark",      a: 0.72 },
-                        { row: 1, col: 4, kind: "sophora",   a: 0.78 },
-                        { row: 1, col: 5, kind: "mid",       a: 0.76 },
-                        { row: 1, col: 6, kind: "light",     a: 0.82 },
-                        { row: 1, col: 7, kind: "light",     a: 0.45 },
-                        { row: 2, col: 1, kind: "mid",       a: 0.44 },
-                        { row: 2, col: 2, kind: "highlight", a: 0.22 },
-                        { row: 2, col: 3, kind: "dark",      a: 0.86 },
-                        { row: 2, col: 4, kind: "mid",       a: 0.88 },
-                        { row: 2, col: 5, kind: "light",     a: 0.90 },
-                        { row: 2, col: 7, kind: "mid",       a: 0.60 },
-                        { row: 2, col: 9, kind: "light",     a: 0.28 },
-                        { row: 3, col: 0, kind: "highlight", a: 0.16 },
-                        { row: 3, col: 2, kind: "dark",      a: 0.52 },
-                        { row: 3, col: 4, kind: "dark",      a: 0.92 },
-                        { row: 3, col: 5, kind: "sophora",   a: 0.72 },
-                        { row: 3, col: 6, kind: "mid",       a: 0.84 },
-                        { row: 3, col: 8, kind: "light",     a: 0.34 },
-                        { row: 4, col: 1, kind: "mid",       a: 0.28 },
-                        { row: 4, col: 3, kind: "mid",       a: 0.76 },
-                        { row: 4, col: 4, kind: "dark",      a: 0.88 },
-                        { row: 4, col: 5, kind: "light",     a: 0.86 },
-                        { row: 4, col: 6, kind: "deep",      a: 0.48 },
-                        { row: 4, col: 7, kind: "light",     a: 0.40 },
-                        { row: 4, col: 9, kind: "deep",      a: 0.38 }
-                    ]
-                    delegate: Rectangle {
-                        readonly property int rowTop: Math.round(modelData.row * whistlerBlocks.height / topBar.mosaicRows)
-                        readonly property int rowBottom: Math.round((modelData.row + 1) * whistlerBlocks.height / topBar.mosaicRows)
-                        x: modelData.col * topBar.cellWidth
-                        y: rowTop
-                        width: topBar.cellWidth
-                        height: Math.max(1, rowBottom - rowTop)
-                        color: {
-                            if (modelData.kind === "dark") {
-                                return Qt.rgba(root.titleRightStart.r, root.titleRightStart.g, root.titleRightStart.b, modelData.a);
-                            }
-                            if (modelData.kind === "deep") {
-                                return Qt.rgba(root.titleRightEnd.r, root.titleRightEnd.g, root.titleRightEnd.b, modelData.a);
-                            }
-                            if (modelData.kind === "light") {
-                                return Qt.rgba(root.titleLeftEnd.r, root.titleLeftEnd.g, root.titleLeftEnd.b, modelData.a);
-                            }
-                            if (modelData.kind === "highlight") {
-                                return Qt.rgba(root.hanjiHighlight.r, root.hanjiHighlight.g, root.hanjiHighlight.b, modelData.a);
-                            }
-                            if (modelData.kind === "sophora") {
-                                var inlay = decoration.client.active ? root.sophoraInlay : root.gallnutInlay;
-                                return Qt.rgba(inlay.r, inlay.g, inlay.b, modelData.a);
-                            }
-                            return Qt.rgba(root.titleMidTone.r, root.titleMidTone.g, root.titleMidTone.b, modelData.a);
-                        }
-                    }
-                }
-            }
-
-            // Smooth vertical Plastique gloss sheen
+            // Delicate vertical sheen overlay matching Washi/Plastik
             Rectangle {
                 anchors.fill: parent
                 gradient: Gradient {
-                    GradientStop { position: 0.0; color: Qt.rgba(root.hanjiHighlight.r, root.hanjiHighlight.g, root.hanjiHighlight.b, 0.14) }
+                    GradientStop { position: 0.0; color: Qt.rgba(root.hanjiHighlight.r, root.hanjiHighlight.g, root.hanjiHighlight.b, 0.11) }
                     GradientStop { position: 0.48; color: Qt.rgba(root.walnutShadow.r, root.walnutShadow.g, root.walnutShadow.b, 0.0) }
-                    GradientStop { position: 1.0; color: Qt.rgba(root.walnutShadow.r, root.walnutShadow.g, root.walnutShadow.b, 0.10) }
+                    GradientStop { position: 1.0; color: Qt.rgba(root.walnutShadow.r, root.walnutShadow.g, root.walnutShadow.b, 0.08) }
                 }
             }
 
@@ -524,10 +558,10 @@ Decoration {
                     left: parent.left
                     right: parent.right
                 }
-                color: Qt.rgba(root.hanjiHighlight.r, root.hanjiHighlight.g, root.hanjiHighlight.b, decoration.client.maximized ? 0.24 : 0.36)
+                color: Qt.rgba(root.hanjiHighlight.r, root.hanjiHighlight.g, root.hanjiHighlight.b, decoration.client.maximized ? 0.22 : 0.34)
             }
 
-            // Balanced Craft inlay hairline: 2px Sophora gold (active) / 1px Gallnut (inactive)
+            // Optional Sophora gold bottom inlay hairline (OFF by default)
             Rectangle {
                 visible: root.showSophoraInlay
                 height: decoration.client.active ? 2 : 1
@@ -551,14 +585,14 @@ Decoration {
                 color: colorHelper.shade(root.titleBarColor, ColorHelper.DarkShade, 0.78)
             }
 
-            // Title text and sculpted Plastique caption button row
+            // Title text and low-profile Plastik/Washi caption button row
             Item {
                 id: titleRow
                 readonly property real captionHeight: Math.max(root.buttonSize, caption.implicitHeight + 4)
                 readonly property int topMargin: decoration.client.maximized ? 1 : 2
-                readonly property int bottomMargin: decoration.client.maximized ? 2 : 3
-                readonly property real normalHeight: captionHeight + 5
-                readonly property real maximizedHeight: captionHeight + 3
+                readonly property int bottomMargin: decoration.client.maximized ? 1 : 2
+                readonly property real normalHeight: captionHeight + 4
+                readonly property real maximizedHeight: captionHeight + 2
 
                 anchors {
                     fill: parent
@@ -599,7 +633,7 @@ Decoration {
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideMiddle
                     renderType: Text.NativeRendering
-                    color: Qt.rgba(root.walnutShadow.r, root.walnutShadow.g, root.walnutShadow.b, 0.48)
+                    color: Qt.rgba(root.walnutShadow.r, root.walnutShadow.g, root.walnutShadow.b, 0.44)
                     anchors {
                         fill: caption
                         leftMargin: 0

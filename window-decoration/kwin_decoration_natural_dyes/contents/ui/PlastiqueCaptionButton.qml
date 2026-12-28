@@ -1,8 +1,8 @@
 /*
-    Natural Dyes (Plastique 3D) caption button.
-    Sculpted raised 3-stop bevel tinted dynamically from the active/inactive
-    titlebar colors, with Onion Skin / Sophora gold hover rim, Sappan crimson
-    close hover fill, and true inverted bevel when pressed or toggled.
+    Natural Dyes (Washi / Plastik Low-Profile) caption button.
+    Translucent, flush titlebar-blended design matching KDE Plastik and
+    Washi Watercolor button relief. Warm Sophora hover rim, Sappan crimson
+    close hover, and delicate recessed inner top/left hairlines only when pressed.
     Uses only QtQuick and org.kde.kwin.decoration. Zero pure white/black/neutral grey.
 */
 import QtQuick
@@ -12,8 +12,8 @@ DecorationButton {
     id: button
 
     property real size: 20
-    property color titleColor: "#2C5770"
-    property color titleBlendColor: "#3E6E8A"
+    property color titleColor: "#33607A"
+    property color titleBlendColor: "#43738F"
     property color glyphColor: "#F5F1E8"
     property bool animateButtons: true
     property int animationDuration: 120
@@ -26,31 +26,24 @@ DecorationButton {
     // Natural Dyes palette constants (no pure white/black/neutral grey)
     readonly property color hanjiHighlight: "#F6F2E9"
     readonly property color hanjiCream: "#F5F1E8"
-    readonly property color walnutShadow: "#1D1916"
-    readonly property color onionHoverRim: "#E38D38"
-    readonly property color sophoraGlint: "#E3AA24"
-    readonly property color sappanHoverTop: "#B83839"
-    readonly property color sappanHoverMid: "#9B292B"
-    readonly property color sappanHoverBot: "#781B1D"
-    readonly property color sappanPressTop: "#6A1618"
-    readonly property color sappanPressBot: "#8E2426"
-
-    readonly property color baseMid: Qt.tint(
-        button.titleColor,
-        Qt.rgba(button.titleBlendColor.r, button.titleBlendColor.g, button.titleBlendColor.b, 0.35)
-    )
+    readonly property color walnutShadow: "#181411"
+    readonly property color sophoraHoverRim: "#E3AA24"
+    readonly property color sappanHoverTop: "#B93F40"
+    readonly property color sappanHoverBottom: "#8E2426"
+    readonly property color sappanPressTop: "#741B1D"
+    readonly property color sappanPressBottom: "#982B2D"
 
     readonly property color outerBorderColor: {
         if (button.isClose && (button.hovered || button.pressed)) {
-            return Qt.darker(button.sappanHoverBot, 1.25);
-        }
-        if (button.hovered && !button.isSunken) {
-            return button.onionHoverRim;
+            return Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, 0.68);
         }
         if (button.isSunken) {
-            return Qt.darker(button.titleColor, 1.55);
+            return Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, 0.45);
         }
-        return Qt.darker(button.titleColor, button.isActive ? 1.48 : 1.38);
+        if (button.hovered) {
+            return Qt.rgba(button.sophoraHoverRim.r, button.sophoraHoverRim.g, button.sophoraHoverRim.b, 0.78);
+        }
+        return Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, button.isActive ? 0.36 : 0.26);
     }
 
     readonly property color faceTopColor: {
@@ -61,85 +54,49 @@ DecorationButton {
             return button.sappanHoverTop;
         }
         if (button.isSunken) {
-            return Qt.darker(button.baseMid, 1.28);
+            return Qt.rgba(button.walnutShadow.r, button.walnutShadow.g, button.walnutShadow.b, 0.22);
         }
         if (button.hovered) {
-            return Qt.tint(button.titleBlendColor, Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, 0.28));
+            return Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, 0.22);
         }
-        return Qt.tint(button.titleBlendColor, Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, button.isActive ? 0.16 : 0.11));
-    }
-
-    readonly property color faceMidColor: {
-        if (button.isClose && button.pressed) {
-            return button.sappanHoverBot;
-        }
-        if (button.isClose && button.hovered) {
-            return button.sappanHoverMid;
-        }
-        if (button.isSunken) {
-            return Qt.darker(button.baseMid, 1.15);
-        }
-        if (button.hovered) {
-            return Qt.tint(button.baseMid, Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, 0.12));
-        }
-        return button.baseMid;
+        return Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, button.isActive ? 0.10 : 0.07);
     }
 
     readonly property color faceBottomColor: {
         if (button.isClose && button.pressed) {
-            return button.sappanPressBot;
+            return button.sappanPressBottom;
         }
         if (button.isClose && button.hovered) {
-            return button.sappanHoverBot;
+            return button.sappanHoverBottom;
         }
         if (button.isSunken) {
-            return Qt.darker(button.titleColor, 1.04);
+            return Qt.rgba(button.walnutShadow.r, button.walnutShadow.g, button.walnutShadow.b, 0.10);
         }
         if (button.hovered) {
-            return Qt.darker(button.titleColor, 1.12);
+            return Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, 0.08);
         }
-        return Qt.darker(button.titleColor, 1.26);
-    }
-
-    readonly property color innerTopLeftColor: {
-        if (button.isSunken) {
-            return Qt.rgba(button.walnutShadow.r, button.walnutShadow.g, button.walnutShadow.b, 0.42);
-        }
-        if (button.isClose && button.hovered) {
-            return Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, 0.50);
-        }
-        if (button.hovered) {
-            return Qt.rgba(button.sophoraGlint.r, button.sophoraGlint.g, button.sophoraGlint.b, 0.55);
-        }
-        return Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, button.isActive ? 0.44 : 0.30);
-    }
-
-    readonly property color innerBottomRightColor: {
-        if (button.isSunken) {
-            return Qt.rgba(button.hanjiHighlight.r, button.hanjiHighlight.g, button.hanjiHighlight.b, 0.24);
-        }
-        return Qt.rgba(button.walnutShadow.r, button.walnutShadow.g, button.walnutShadow.b, 0.30);
+        return Qt.rgba(button.walnutShadow.r, button.walnutShadow.g, button.walnutShadow.b, button.isActive ? 0.05 : 0.04);
     }
 
     readonly property color activeGlyphColor: button.isClose && (button.hovered || button.pressed)
         ? button.hanjiCream
         : button.glyphColor
-    readonly property color glyphShadowColor: Qt.rgba(button.walnutShadow.r, button.walnutShadow.g, button.walnutShadow.b, 0.40)
+    readonly property color glyphShadowColor: Qt.rgba(button.walnutShadow.r, button.walnutShadow.g, button.walnutShadow.b, 0.28)
 
-    width: Math.max(20, Math.round(size * 1.12))
+    width: size
     height: size
-    opacity: button.enabled ? 1.0 : 0.48
+    opacity: button.enabled ? 1.0 : 0.50
 
     Behavior on opacity {
         enabled: button.animateButtons && button.animationDuration > 0
         NumberAnimation { duration: button.animationDuration }
     }
 
-    // Sculpted 3D Plastique raised bevel frame
+    // Flush, titlebar-blended low-profile Plastik/Washi frame
     Rectangle {
         id: frame
         anchors.fill: parent
-        radius: 3
+        radius: 2
         border.width: 1
         border.color: button.outerBorderColor
 
@@ -147,14 +104,6 @@ DecorationButton {
             GradientStop {
                 position: 0.0
                 color: button.faceTopColor
-                Behavior on color {
-                    enabled: button.animateButtons && button.animationDuration > 0
-                    ColorAnimation { duration: button.animationDuration }
-                }
-            }
-            GradientStop {
-                position: 0.50
-                color: button.faceMidColor
                 Behavior on color {
                     enabled: button.animateButtons && button.animationDuration > 0
                     ColorAnimation { duration: button.animationDuration }
@@ -175,60 +124,34 @@ DecorationButton {
             ColorAnimation { duration: button.animationDuration }
         }
 
-        // Inner top 1px bevel highlight (darkens when pressed)
+        // Delicate recessed inner top hairline only when pressed or toggled
         Rectangle {
+            visible: button.isSunken
             height: 1
             anchors {
                 top: parent.top
                 left: parent.left
                 right: parent.right
                 topMargin: 1
-                leftMargin: 2
-                rightMargin: 2
-            }
-            color: button.innerTopLeftColor
-        }
-
-        // Inner left 1px bevel highlight (darkens when pressed)
-        Rectangle {
-            width: 1
-            anchors {
-                top: parent.top
-                bottom: parent.bottom
-                left: parent.left
-                topMargin: 2
-                bottomMargin: 2
                 leftMargin: 1
-            }
-            color: button.innerTopLeftColor
-        }
-
-        // Inner bottom 1px bevel shadow (lifts slightly when pressed)
-        Rectangle {
-            height: 1
-            anchors {
-                bottom: parent.bottom
-                left: parent.left
-                right: parent.right
-                bottomMargin: 1
-                leftMargin: 2
-                rightMargin: 2
-            }
-            color: button.innerBottomRightColor
-        }
-
-        // Inner right 1px bevel shadow (lifts slightly when pressed)
-        Rectangle {
-            width: 1
-            anchors {
-                top: parent.top
-                bottom: parent.bottom
-                right: parent.right
-                topMargin: 2
-                bottomMargin: 2
                 rightMargin: 1
             }
-            color: button.innerBottomRightColor
+            color: Qt.rgba(button.walnutShadow.r, button.walnutShadow.g, button.walnutShadow.b, 0.26)
+        }
+
+        // Delicate recessed inner left hairline only when pressed or toggled
+        Rectangle {
+            visible: button.isSunken
+            width: 1
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+                left: parent.left
+                topMargin: 1
+                bottomMargin: 1
+                leftMargin: 1
+            }
+            color: Qt.rgba(button.walnutShadow.r, button.walnutShadow.g, button.walnutShadow.b, 0.26)
         }
     }
 
@@ -244,7 +167,7 @@ DecorationButton {
             var cy = h / 2 + offsetY;
             var s = Math.max(7, Math.round(Math.min(w, h) * 0.44));
             var half = Math.floor(s / 2);
-            var lw = Math.max(1.5, Math.min(2.1, s * 0.21));
+            var lw = Math.max(1.4, Math.min(2.0, s * 0.20));
 
             ctx.strokeStyle = strokeColor;
             ctx.fillStyle = strokeColor;
@@ -282,15 +205,15 @@ DecorationButton {
                 } else {
                     var x0 = Math.round(cx - half);
                     var y0 = Math.round(cy - half);
-                    ctx.lineWidth = Math.max(1.25, lw * 0.72);
+                    ctx.lineWidth = Math.max(1.2, lw * 0.72);
                     ctx.strokeRect(x0 + 0.6, y0 + 0.6, s - 1.2, s - 1.2);
-                    ctx.fillRect(x0, y0, s, Math.max(2, Math.round(lw * 1.15)));
+                    ctx.fillRect(x0, y0, s, Math.max(2, Math.round(lw * 1.12)));
                 }
                 break;
             }
             case DecorationOptions.DecorationButtonClose: {
                 var r = half - 0.5;
-                ctx.lineWidth = Math.max(1.7, lw * 1.0);
+                ctx.lineWidth = Math.max(1.6, lw * 1.0);
                 ctx.lineCap = "round";
                 ctx.beginPath();
                 ctx.moveTo(cx - r, cy - r);
@@ -387,7 +310,7 @@ DecorationButton {
 
             var pressShift = button.isSunken ? 1 : 0;
             if (!button.isSunken) {
-                drawGlyph(ctx, button.glyphShadowColor, 0.75, 1.0, width, height);
+                drawGlyph(ctx, button.glyphShadowColor, 0.75, 0.85, width, height);
             }
             drawGlyph(ctx, button.activeGlyphColor, pressShift * 0.5, pressShift * 0.5, width, height);
         }

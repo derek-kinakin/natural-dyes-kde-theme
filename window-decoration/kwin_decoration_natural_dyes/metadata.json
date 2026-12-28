@@ -6,7 +6,7 @@
                 "Name": "Natural Dyes Theme"
             }
         ],
-        "Description": "Whistler two-zone natural-dye titlebar with Sophora gold inlay, Korean Hanok Lattice transition motif, and sculpted 3D Plastique caption buttons",
+        "Description": "Two-zone natural-dye titlebar with Dancheong sub-vertical silk ribbon separator and low-profile Plastik/Washi caption buttons",
         "Id": "kwin_decoration_natural_dyes",
         "License": "GPL-2.0-or-later",
         "Name": "Natural Dyes (Plastique)",

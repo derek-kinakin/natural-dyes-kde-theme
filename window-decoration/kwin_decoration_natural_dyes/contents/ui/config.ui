@@ -7,11 +7,11 @@
     <x>0</x>
     <y>0</y>
     <width>520</width>
-    <height>330</height>
+    <height>350</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Natural Dyes (Plastique) Settings</string>
+   <string>Natural Dyes Settings</string>
   </property>
   <layout class="QVBoxLayout">
    <property name="margin">
@@ -60,27 +60,34 @@
    <item>
     <widget class="KButtonGroup" name="titlebarMotif">
      <property name="title">
-      <string>Titlebar Transition &amp;Motif</string>
+      <string>Dancheong Titlebar &amp;Separator</string>
      </property>
      <layout class="QVBoxLayout" name="motifLayout">
       <item>
-       <widget class="QRadioButton" name="kcfg_motifHanokLattice">
+       <widget class="QRadioButton" name="kcfg_motifSilkRibbons">
         <property name="text">
-         <string>Hanok Lattice (Changsal geometric fretwork)</string>
+         <string>Sub-Vertical Silk Ribbons (Balanced Natural Dyes — default)</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QRadioButton" name="kcfg_motifWhistler">
+       <widget class="QRadioButton" name="kcfg_motifSweepingArcs">
         <property name="text">
-         <string>Whistler Silk Block Scatter</string>
+         <string>Dancheong Sweeping Ribbon Arcs</string>
         </property>
        </widget>
       </item>
       <item>
-       <widget class="QRadioButton" name="kcfg_motifCleanInlay">
+       <widget class="QRadioButton" name="kcfg_motifSteppedChevron">
         <property name="text">
-         <string>Clean Gradient (Inlay only)</string>
+         <string>Stepped Dancheong Chevron &amp; Pearl Scallops</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="kcfg_motifClean">
+        <property name="text">
+         <string>None (clean two-zone gradient)</string>
         </property>
        </widget>
       </item>
@@ -90,7 +97,7 @@
    <item>
     <widget class="QCheckBox" name="kcfg_showSophoraInlay">
      <property name="whatsThis">
-      <string>Draw a crisp 2px Sophora gold inlay hairline along the active titlebar bottom edge (1px Gallnut when inactive).</string>
+      <string>Draw an optional 2px Sophora gold inlay hairline along the active titlebar bottom edge (1px Gallnut when inactive).</string>
      </property>
      <property name="text">
       <string>Show Sophora gold titlebar inlay hairline</string>
@@ -132,9 +139,10 @@
   <tabstop>kcfg_titleAlignCenter</tabstop>
   <tabstop>kcfg_titleAlignRight</tabstop>
   <tabstop>kcfg_coloredBorder</tabstop>
-  <tabstop>kcfg_motifHanokLattice</tabstop>
-  <tabstop>kcfg_motifWhistler</tabstop>
-  <tabstop>kcfg_motifCleanInlay</tabstop>
+  <tabstop>kcfg_motifSilkRibbons</tabstop>
+  <tabstop>kcfg_motifSweepingArcs</tabstop>
+  <tabstop>kcfg_motifSteppedChevron</tabstop>
+  <tabstop>kcfg_motifClean</tabstop>
   <tabstop>kcfg_showSophoraInlay</tabstop>
   <tabstop>kcfg_showDropShadow</tabstop>
   <tabstop>kcfg_animateButtons</tabstop>
