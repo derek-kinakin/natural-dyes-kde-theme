@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>NaturalDyesConfigDialog</class>
+ <widget class="QWidget" name="NaturalDyesConfigDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>520</width>
+    <height>330</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Natural Dyes (Plastique) Settings</string>
+  </property>
+  <layout class="QVBoxLayout">
+   <property name="margin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="KButtonGroup" name="titleAlign">
+     <property name="title">
+      <string>Title &amp;Alignment</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QRadioButton" name="kcfg_titleAlignLeft">
+        <property name="text">
+         <string>Left</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="kcfg_titleAlignCenter">
+        <property name="text">
+         <string>Center</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="kcfg_titleAlignRight">
+        <property name="text">
+         <string>Right</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="kcfg_coloredBorder">
+     <property name="whatsThis">
+      <string>Paint the full beveled window border using the active indigo or inactive sappan titlebar color.</string>
+     </property>
+     <property name="text">
+      <string>Colored window border</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="KButtonGroup" name="titlebarMotif">
+     <property name="title">
+      <string>Titlebar Transition &amp;Motif</string>
+     </property>
+     <layout class="QVBoxLayout" name="motifLayout">
+      <item>
+       <widget class="QRadioButton" name="kcfg_motifHanokLattice">
+        <property name="text">
+         <string>Hanok Lattice (Changsal geometric fretwork)</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="kcfg_motifWhistler">
+        <property name="text">
+         <string>Whistler Silk Block Scatter</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="kcfg_motifCleanInlay">
+        <property name="text">
+         <string>Clean Gradient (Inlay only)</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="kcfg_showSophoraInlay">
+     <property name="whatsThis">
+      <string>Draw a crisp 2px Sophora gold inlay hairline along the active titlebar bottom edge (1px Gallnut when inactive).</string>
+     </property>
+     <property name="text">
+      <string>Show Sophora gold titlebar inlay hairline</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="kcfg_showDropShadow">
+     <property name="whatsThis">
+      <string>Draw a soft warm-walnut drop shadow beneath unmaximized windows.</string>
+     </property>
+     <property name="text">
+      <string>Show window drop shadow</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="kcfg_animateButtons">
+     <property name="whatsThis">
+      <string>Smoothly animate caption button highlights and focus transitions.</string>
+     </property>
+     <property name="text">
+      <string>Animate buttons and focus transitions</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>KButtonGroup</class>
+   <extends>QGroupBox</extends>
+   <header>kbuttongroup.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>kcfg_titleAlignLeft</tabstop>
+  <tabstop>kcfg_titleAlignCenter</tabstop>
+  <tabstop>kcfg_titleAlignRight</tabstop>
+  <tabstop>kcfg_coloredBorder</tabstop>
+  <tabstop>kcfg_motifHanokLattice</tabstop>
+  <tabstop>kcfg_motifWhistler</tabstop>
+  <tabstop>kcfg_motifCleanInlay</tabstop>
+  <tabstop>kcfg_showSophoraInlay</tabstop>
+  <tabstop>kcfg_showDropShadow</tabstop>
+  <tabstop>kcfg_animateButtons</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

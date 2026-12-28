@@ -1,0 +1,190 @@
+{
+  "name": "Natural Dyes",
+  "id": "NaturalDyes",
+  "version": "0.1.0",
+  "distribution": "Balanced Craft (6 Dyes)",
+  "chrome_surface": "smooth",
+  "description": "KDE Plasma 6 theme inspired by traditional Korean natural dyes, smooth hanok walnut and granite architecture, and tactile Qt Plastique 3D controls. Zero pure white, pure black, or neutral grey.",
+  "typography": {
+    "general": "Open Sans,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+    "fixed": "Source Code Pro,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+    "smallest_readable": "Open Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+    "toolbar": "Open Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+    "menu": "Open Sans,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+    "window_title": "Open Sans,10.5,-1,5,600,0,0,0,0,0,0,0,0,0,0,1,Semibold"
+  },
+  "balanced_craft_roles": {
+    "indigo": "Active titlebar, primary/default buttons, focused selection, active taskbar bar, links",
+    "sappan": "Inactive titlebar, inactive open-window taskbar bar, close-button hover, negative/destructive alerts",
+    "onion": "Hover borders (DecorationHover), focus ring (DecorationFocus), slider active track, progress bar start, neutral warnings",
+    "sophora": "Active tab 3px top accent stripe, active titlebar bottom inlay hairline, progress bar highlight end, tooltip accent, urgent/attention highlight",
+    "gallnut": "Unfocused selection warm-taupe wash, recessed scrollbar and groove troughs, inactive titlebar inlay hairline",
+    "dancheong": "Checked checkboxes and radio toggles, positive status and healthy tray indicators"
+  },
+  "light": {
+    "name": "Natural Dyes Light",
+    "id": "NaturalDyesLight",
+    "subtitle": "Hanok Granite & Hanji",
+    "surfaces": {
+      "view_bg": "#F5F1E8",
+      "view_alt": "#ECE7DC",
+      "window_bg": "#E4DFD5",
+      "window_alt": "#D8D2C6",
+      "header_bg": "#DDD7CB",
+      "header_inactive_bg": "#EAE0DE",
+      "header_inactive_alt": "#E2D5D3",
+      "tooltip_bg": "#F7F2E6",
+      "button_top": "#F1ECE2",
+      "button_bg": "#E5DFD4",
+      "button_bottom": "#D2CBBF",
+      "border_light": "#F6F2E9",
+      "border_mid_light": "#EBE5DA",
+      "border_mid": "#BDB6A9",
+      "border_dark": "#7A7268",
+      "gallnut_trough": "#D5CCC0",
+      "gallnut_wash_top": "#E5DDD2",
+      "gallnut_wash_bot": "#D8CEC0",
+      "gallnut_wash_border": "#B5A694",
+      "complementary_bg": "#2D2824",
+      "complementary_alt": "#3B3530"
+    },
+    "ink": {
+      "primary": "#26211D",
+      "secondary": "#59524B",
+      "disabled": "#8A8279",
+      "shadow": "#211C18"
+    },
+    "dyes": {
+      "indigo": {
+        "dark": "#1E4054",
+        "primary": "#2C5770",
+        "blend": "#3E6E8A",
+        "soft": "#BCD4E2",
+        "text": "#F5F1E8"
+      },
+      "sappan": {
+        "dark": "#6A1618",
+        "primary": "#8E2426",
+        "blend": "#A4393A",
+        "soft": "#E5C2C0",
+        "text": "#F7EFEA"
+      },
+      "onion": {
+        "dark": "#843D0A",
+        "primary": "#A64F0E",
+        "bright": "#D97C26",
+        "hover": "#B55B14",
+        "focus": "#A64F0E",
+        "text": "#FAF5EC"
+      },
+      "sophora": {
+        "deep": "#B57C0A",
+        "primary": "#D99B16",
+        "bright": "#EDB82A",
+        "text_dark": "#26211D",
+        "text_on_light": "#8F6008"
+      },
+      "gallnut": {
+        "dark": "#5E4A3C",
+        "primary": "#7C6352",
+        "mid": "#A88D7A"
+      },
+      "dancheong": {
+        "dark": "#1F4F3F",
+        "primary": "#2E6B57",
+        "blend": "#468A73",
+        "text": "#F5F1E8"
+      }
+    },
+    "semantic": {
+      "link": "#26526B",
+      "visited": "#6F4D63",
+      "positive": "#2E6B57",
+      "neutral": "#A85513",
+      "negative": "#9E2326"
+    }
+  },
+  "dark": {
+    "name": "Natural Dyes Dark",
+    "id": "NaturalDyesDark",
+    "subtitle": "Hanok Walnut",
+    "surfaces": {
+      "view_bg": "#2D2824",
+      "view_alt": "#342E2A",
+      "window_bg": "#3B3530",
+      "window_alt": "#463F39",
+      "header_bg": "#413A34",
+      "header_inactive_bg": "#463533",
+      "header_inactive_alt": "#3E2F2D",
+      "tooltip_bg": "#4B433C",
+      "button_top": "#554D45",
+      "button_bg": "#48413A",
+      "button_bottom": "#36312C",
+      "border_light": "#645B52",
+      "border_mid_light": "#564E46",
+      "border_mid": "#524A42",
+      "border_dark": "#1D1916",
+      "gallnut_trough": "#322C28",
+      "gallnut_wash_top": "#4E443C",
+      "gallnut_wash_bot": "#443B34",
+      "gallnut_wash_border": "#6E5F53",
+      "complementary_bg": "#231F1C",
+      "complementary_alt": "#2D2824"
+    },
+    "ink": {
+      "primary": "#F2ECE0",
+      "secondary": "#C6BDB0",
+      "disabled": "#968D81",
+      "shadow": "#181411"
+    },
+    "dyes": {
+      "indigo": {
+        "dark": "#22455A",
+        "primary": "#33607A",
+        "blend": "#43738F",
+        "soft": "#273B48",
+        "text": "#F5F1E8"
+      },
+      "sappan": {
+        "dark": "#5E1C1E",
+        "primary": "#802B2D",
+        "blend": "#9A3D3F",
+        "soft": "#4F2D2E",
+        "text": "#F2E9E4"
+      },
+      "onion": {
+        "dark": "#803C0B",
+        "primary": "#A45011",
+        "bright": "#E38D38",
+        "hover": "#E38D38",
+        "focus": "#D97C26",
+        "text": "#FAF5EC"
+      },
+      "sophora": {
+        "deep": "#BD8514",
+        "primary": "#E3AA24",
+        "bright": "#F2C446",
+        "text_dark": "#231F1C",
+        "text_on_dark": "#F0BF3E"
+      },
+      "gallnut": {
+        "dark": "#4D3F35",
+        "primary": "#6D594B",
+        "mid": "#9C8472"
+      },
+      "dancheong": {
+        "dark": "#255746",
+        "primary": "#367A63",
+        "blend": "#509A80",
+        "text": "#F5F1E8"
+      }
+    },
+    "semantic": {
+      "link": "#89C2DE",
+      "visited": "#C9A2BC",
+      "positive": "#74BD9F",
+      "neutral": "#EDA253",
+      "negative": "#F28A86"
+    }
+  }
+}
