@@ -130,7 +130,8 @@ install_files() {
         cp -r "${REPO_ROOT}/look-and-feel/${laf}" "${DATA_HOME}/plasma/look-and-feel/${laf}"
     done
 
-    for wp in NaturalDyesDark NaturalDyesLight NaturalDyesLightEaves; do
+    rm -rf "${DATA_HOME}/wallpapers/NaturalDyesLightEaves"
+    for wp in NaturalDyesDark NaturalDyesLight NaturalDyesLightPeaks; do
         echo "Installing Wallpaper -> ${DATA_HOME}/wallpapers/${wp}"
         mkdir -p "${DATA_HOME}/wallpapers"
         rm -rf "${DATA_HOME}/wallpapers/${wp}"
@@ -236,7 +237,7 @@ uninstall_files() {
     rm -rf "${CONFIG_HOME}/Kvantum/NaturalDyesLight" "${CONFIG_HOME}/Kvantum/NaturalDyesDark"
     rm -rf "${DATA_HOME}/plasma/desktoptheme/NaturalDyesLight" "${DATA_HOME}/plasma/desktoptheme/NaturalDyesDark"
     rm -rf "${DATA_HOME}/plasma/look-and-feel/org.naturaldyes.light.desktop" "${DATA_HOME}/plasma/look-and-feel/org.naturaldyes.dark.desktop"
-    rm -rf "${DATA_HOME}/wallpapers/NaturalDyesDark" "${DATA_HOME}/wallpapers/NaturalDyesLight" "${DATA_HOME}/wallpapers/NaturalDyesLightEaves"
+    rm -rf "${DATA_HOME}/wallpapers/NaturalDyesDark" "${DATA_HOME}/wallpapers/NaturalDyesLight" "${DATA_HOME}/wallpapers/NaturalDyesLightPeaks" "${DATA_HOME}/wallpapers/NaturalDyesLightEaves"
     unlink_gtk_css "${GTK3_DIR}"
     unlink_gtk_css "${GTK4_DIR}"
     rm -f "${CACHE_DIR}"/plasma_theme_NaturalDyes*.kcache
