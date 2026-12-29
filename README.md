@@ -43,7 +43,7 @@ A dual-variant (**Light & Dark**) desktop theme suite for **KDE Plasma 6** inspi
 4. **Plasma 6.8 Desktop Styles** (`plasma-desktoptheme/NaturalDyes{Light,Dark}/`)
    - `23` SVGs per variant covering panels (solid/opaque/translucent), dialogs, desktop cards, tooltips, plasmoid headings, 6-state × 4-edge task buttons, buttons, viewitems, tabs, frames, lineedits, bar meters, and circular slider knobs.
 5. **Global Themes & Login Splash Screens** (`look-and-feel/org.naturaldyes.{light,dark}.desktop/`)
-   - Changsal & 6-dye medallion SVG, smooth gradient splash with Plasma 6.8 stage contract, and `defaults` configuration.
+   - Changsal & 6-dye medallion SVG, smooth gradient splash with Plasma 6.8 stage contract, `defaults` configuration, and rendered `preview.png` (`640×360`) / `fullscreenpreview.jpg` (`1344×756`) picker thumbnails.
 6. **Landscape Wallpapers** (`wallpaper/`) — exported at `1344×756`, Lanczos-upscaled `3840×2160` (4K), and `640×360` thumbnails:
    - `NaturalDyesDark` *(default Dark)* — *Twilight Bukhansan & Giwa Eaves*
    - `NaturalDyesLight` *(default Light)* — *Morning Bukhansan & Giwa Eaves* (daylight twin of Dark default)
@@ -83,6 +83,7 @@ natural-dyes-kde-theme/
     ├── build_kvantum.py
     ├── build_plasma_theme.py
     ├── build_gtk_css.py
+    ├── build_previews.py
     └── install.sh
 ```
 
@@ -96,6 +97,7 @@ python3 scripts/build_color_schemes.py
 python3 scripts/build_kvantum.py
 python3 scripts/build_plasma_theme.py
 python3 scripts/build_gtk_css.py
+python3 scripts/build_previews.py
 ```
 
 ### Install both Light & Dark layers (without changing your active desktop)
