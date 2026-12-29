@@ -65,7 +65,7 @@ mid.light.color=#EBE5DA
 dark.color=#7A7268
 mid.color=#BDB6A9
 highlight.color=#2C5770
-inactive.highlight.color=#D8CEC0
+inactive.highlight.color=#628AA1
 text.color=#26211D
 window.text.color=#26211D
 button.text.color=#26211D
@@ -309,7 +309,7 @@ text.margin.right=2
 text.normal.color=#26211D
 text.focus.color=#26526B
 text.press.color=#F5F1E8
-text.toggle.color=#26211D
+text.toggle.color=#F5F1E8
 frame.expansion=6
 
 [Splitter]

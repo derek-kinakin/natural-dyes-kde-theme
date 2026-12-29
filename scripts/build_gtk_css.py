@@ -48,8 +48,8 @@ def build_gtk3(v: dict, is_dark: bool) -> str:
 @define-color theme_unfocused_fg_color {ink['secondary']};
 @define-color theme_unfocused_base_color {s['view_alt']};
 @define-color theme_unfocused_text_color {ink['primary']};
-@define-color theme_unfocused_selected_bg_color {s['gallnut_wash_bot']};
-@define-color theme_unfocused_selected_fg_color {ink['primary']};
+@define-color theme_unfocused_selected_bg_color {s['sel_unfocused_bot']};
+@define-color theme_unfocused_selected_fg_color {d['indigo']['text']};
 @define-color borders {s['border_mid']};
 @define-color unfocused_borders {s['border_mid']};
 @define-color insensitive_bg_color {s['window_alt']};
@@ -367,8 +367,8 @@ selection {{
 
 row:selected:backdrop,
 listview > row:selected:backdrop {{
-    background-color: {s['gallnut_wash_bot']};
-    color: {ink['primary']};
+    background-color: {s['sel_unfocused_bot']};
+    color: {d['indigo']['text']};
 }}
 
 scrollbar > range > trough {{

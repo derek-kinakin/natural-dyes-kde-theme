@@ -642,6 +642,12 @@ def _apply_balanced_craft_overrides(root: ET.Element, variant: dict, is_dark: bo
     )
     _add_lin_grad_stops(
         defs,
+        "naturalDyesUnfocusedSelGrad",
+        [("0", s["sel_unfocused_bot"]), ("1", s["sel_unfocused_top"])],
+        vertical=True,
+    )
+    _add_lin_grad_stops(
+        defs,
         "naturalDyesIndigoSelGrad",
         [("0", d["indigo"]["blend"]), ("1", d["indigo"]["primary"])],
         vertical=True,
@@ -686,18 +692,18 @@ def _apply_balanced_craft_overrides(root: ET.Element, variant: dict, is_dark: bo
                 if "url(#lineargradient5552)" in st.lower():
                     node.attrib["style"] = _replace_style_prop(st, "fill", "url(#naturalDyesOnionFocusGrad)")
 
-        # 4. Unfocused itemview-toggled -> Gallnut warm-taupe wash
+        # 4. Unfocused itemview-toggled -> Muted Indigo Slate (high contrast vs #F5F1E8)
         for gid in ("linearGradient6720", "linearGradient6722", "linearGradient6421"):
             el = root.find(f".//*[@id='{gid}']")
             if el is not None:
-                el.attrib[f"{{{XLINK_NS}}}href"] = "#naturalDyesGallnutGrad"
+                el.attrib[f"{{{XLINK_NS}}}href"] = "#naturalDyesUnfocusedSelGrad"
         for eid in (
             "itemview-toggled-top", "itemview-toggled-topleft", "itemview-toggled-topright",
             "itemview-toggled-bottom", "itemview-toggled-bottomleft", "itemview-toggled-bottomright",
         ):
             el = root.find(f".//*[@id='{eid}']")
             if el is not None:
-                el.attrib["style"] = f"fill:{s['gallnut_wash_border']};fill-rule:evenodd"
+                el.attrib["style"] = f"fill:{s['sel_unfocused_border']};fill-rule:evenodd"
     else:
         # 1. KvDark: Checked Checkbox & Radio -> Dancheong Pine fill
         cb = root.find(".//*[@id='checkbox-checked-normal']")
@@ -737,13 +743,13 @@ def _apply_balanced_craft_overrides(root: ET.Element, variant: dict, is_dark: bo
                     if "radialgradient" in st.lower():
                         node.attrib["style"] = _replace_style_prop(st, "fill", "url(#naturalDyesOnionFocusGrad)")
 
-        # 5. Unfocused itemview-toggled -> Gallnut warm-taupe wash
+        # 5. Unfocused itemview-toggled -> Muted Indigo Slate (high contrast vs #F5F1E8)
         for elem in root.iter():
             eid = elem.attrib.get("id", "")
             if eid == "itemview-toggled":
-                _set_fill_recursive(elem, "url(#naturalDyesGallnutGrad)")
+                _set_fill_recursive(elem, "url(#naturalDyesUnfocusedSelGrad)")
             elif eid.startswith("itemview-toggled-"):
-                _set_fill_recursive(elem, s["gallnut_wash_border"])
+                _set_fill_recursive(elem, s["sel_unfocused_border"])
 
         # 6. Focused itemview-pressed & menuitem-toggled -> Indigo (instead of KvDark silver)
         for elem in root.iter():
@@ -892,7 +898,7 @@ def _build_kvconfig_variant(src_kv: pathlib.Path, out_kv: pathlib.Path, variant:
         "dark.color": s["border_dark"],
         "mid.color": s["border_mid"],
         "highlight.color": d["indigo"]["primary"],
-        "inactive.highlight.color": s["gallnut_wash_bot"],
+        "inactive.highlight.color": s["sel_unfocused_bot"],
         "text.color": ink["primary"],
         "window.text.color": ink["primary"],
         "button.text.color": ink["primary"],
@@ -934,7 +940,7 @@ def _build_kvconfig_variant(src_kv: pathlib.Path, out_kv: pathlib.Path, variant:
             f"text.normal.color={ink['primary']}",
             f"text.focus.color={sem['link']}",
             f"text.press.color={d['indigo']['text']}",
-            f"text.toggle.color={ink['primary']}",
+            f"text.toggle.color={d['indigo']['text']}",
             "frame.expansion=6",
         ],
         "LineEdit": [

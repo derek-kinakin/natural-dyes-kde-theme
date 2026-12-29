@@ -45,6 +45,9 @@
       "gallnut_wash_top": "#E5DDD2",
       "gallnut_wash_bot": "#D8CEC0",
       "gallnut_wash_border": "#B5A694",
+      "sel_unfocused_top": "#6E96AD",
+      "sel_unfocused_bot": "#628AA1",
+      "sel_unfocused_border": "#4D7389",
       "complementary_bg": "#2D2824",
       "complementary_alt": "#3B3530"
     },
@@ -128,6 +131,9 @@
       "gallnut_wash_top": "#4E443C",
       "gallnut_wash_bot": "#443B34",
       "gallnut_wash_border": "#6E5F53",
+      "sel_unfocused_top": "#3F5A6B",
+      "sel_unfocused_bot": "#334A59",
+      "sel_unfocused_border": "#283B47",
       "complementary_bg": "#231F1C",
       "complementary_alt": "#2D2824"
     },

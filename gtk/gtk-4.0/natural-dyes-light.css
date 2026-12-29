@@ -148,8 +148,8 @@ selection {
 
 row:selected:backdrop,
 listview > row:selected:backdrop {
-    background-color: #D8CEC0;
-    color: #26211D;
+    background-color: #628AA1;
+    color: #F5F1E8;
 }
 
 scrollbar > range > trough {

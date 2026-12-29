@@ -80,7 +80,7 @@ ForegroundPositive=116,189,159
 ForegroundVisited=201,162,188
 
 [Colors:Selection]
-BackgroundAlternate=68,59,52
+BackgroundAlternate=51,74,89
 BackgroundNormal=51,96,122
 DecorationFocus=217,124,38
 DecorationHover=227,141,56

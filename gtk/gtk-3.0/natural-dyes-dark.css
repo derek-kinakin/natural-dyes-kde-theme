@@ -13,8 +13,8 @@
 @define-color theme_unfocused_fg_color #C6BDB0;
 @define-color theme_unfocused_base_color #342E2A;
 @define-color theme_unfocused_text_color #F2ECE0;
-@define-color theme_unfocused_selected_bg_color #443B34;
-@define-color theme_unfocused_selected_fg_color #F2ECE0;
+@define-color theme_unfocused_selected_bg_color #334A59;
+@define-color theme_unfocused_selected_fg_color #F5F1E8;
 @define-color borders #524A42;
 @define-color unfocused_borders #524A42;
 @define-color insensitive_bg_color #463F39;

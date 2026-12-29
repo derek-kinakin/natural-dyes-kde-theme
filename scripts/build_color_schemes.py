@@ -68,7 +68,7 @@ def build_scheme(variant: dict, comp_variant: dict, is_dark: bool) -> str:
         comp_vis = c(csem["visited"])
 
     sel_bg = c(d["indigo"]["primary"])
-    sel_alt = c(s["gallnut_wash_bot"])
+    sel_alt = c(s["sel_unfocused_bot"])
     sel_fg = c(d["indigo"]["text"])
 
     header_inact_fg = c("#463533" if not is_dark else "#E6D9D5")

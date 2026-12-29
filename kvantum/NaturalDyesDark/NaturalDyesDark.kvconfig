@@ -62,7 +62,7 @@ mid.light.color=#564E46
 dark.color=#1D1916
 mid.color=#524A42
 highlight.color=#33607A
-inactive.highlight.color=#443B34
+inactive.highlight.color=#334A59
 text.color=#F2ECE0
 window.text.color=#F2ECE0
 button.text.color=#F2ECE0
@@ -320,7 +320,7 @@ text.margin.right=2
 text.normal.color=#F2ECE0
 text.focus.color=#89C2DE
 text.press.color=#F5F1E8
-text.toggle.color=#F2ECE0
+text.toggle.color=#F5F1E8
 frame.expansion=6
 
 [Menu]
