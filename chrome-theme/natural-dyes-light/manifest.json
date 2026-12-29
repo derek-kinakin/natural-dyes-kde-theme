@@ -1,0 +1,126 @@
+{
+  "manifest_version": 3,
+  "name": "Natural Dyes Light (Hanok Granite & Hanji)",
+  "version": "0.1.0",
+  "description": "Smooth Indigo/Sappan Chrome theme matching Natural Dyes Light for KDE Plasma 6, with a clean Hanji Paper New Tab Page. Pairs seamlessly with KWin's system titlebar.",
+  "icons": {
+    "128": "images/icon128.png"
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "images/theme_frame.png",
+      "theme_frame_inactive": "images/theme_frame_inactive.png",
+      "theme_frame_incognito": "images/theme_frame_incognito.png",
+      "theme_frame_incognito_inactive": "images/theme_frame_incognito_inactive.png"
+    },
+    "colors": {
+      "frame": [
+        44,
+        87,
+        112
+      ],
+      "frame_inactive": [
+        142,
+        36,
+        38
+      ],
+      "frame_incognito": [
+        30,
+        64,
+        84
+      ],
+      "frame_incognito_inactive": [
+        106,
+        22,
+        24
+      ],
+      "toolbar": [
+        228,
+        223,
+        213
+      ],
+      "tab_text": [
+        38,
+        33,
+        29
+      ],
+      "tab_background_text": [
+        245,
+        241,
+        232
+      ],
+      "tab_background_text_inactive": [
+        247,
+        239,
+        234
+      ],
+      "tab_background_text_incognito": [
+        245,
+        241,
+        232
+      ],
+      "tab_background_text_incognito_inactive": [
+        247,
+        239,
+        234
+      ],
+      "bookmark_text": [
+        38,
+        33,
+        29
+      ],
+      "toolbar_button_icon": [
+        38,
+        33,
+        29
+      ],
+      "omnibox_background": [
+        245,
+        241,
+        232
+      ],
+      "omnibox_text": [
+        38,
+        33,
+        29
+      ],
+      "ntp_background": [
+        245,
+        241,
+        232
+      ],
+      "ntp_text": [
+        38,
+        33,
+        29
+      ],
+      "ntp_link": [
+        38,
+        82,
+        107
+      ],
+      "ntp_header": [
+        221,
+        215,
+        203
+      ],
+      "button_background": [
+        229,
+        223,
+        212
+      ]
+    },
+    "tints": {
+      "frame_inactive": [
+        -1,
+        -1,
+        -1
+      ],
+      "frame_incognito_inactive": [
+        -1,
+        -1,
+        -1
+      ]
+    }
+  }
+}

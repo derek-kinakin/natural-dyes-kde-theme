@@ -49,6 +49,8 @@ A dual-variant (**Light & Dark**) desktop theme suite for **KDE Plasma 6** inspi
    - `NaturalDyesLight` *(default Light)* — *Morning Bukhansan & Giwa Eaves* (daylight twin of Dark default)
    - `NaturalDyesLightPeaks` *(Light alternate)* — *Sunlit Hanji & Morning Peaks*
 7. **GTK 3 & GTK 4 / Libadwaita CSS Overrides** (`gtk/gtk-{3,4}.0/natural-dyes-{light,dark}.css`)
+8. **Chrome / Chromium Browser Themes** (`chrome-theme/natural-dyes-{light,dark}/`)
+   - Manifest V3 unpacked themes featuring smooth Indigo (active) / Sappan (inactive) tab-strip frames and clean Hanji Paper (Light) / Hanok Walnut (Dark) New Tab Pages, designed to pair with KWin's Dancheong system titlebar.
 
 ---
 
@@ -78,11 +80,15 @@ natural-dyes-kde-theme/
 ├── gtk/
 │   ├── gtk-3.0/natural-dyes-{light,dark}.css
 │   └── gtk-4.0/natural-dyes-{light,dark}.css
+├── chrome-theme/
+│   ├── natural-dyes-light/                        # Unpacked MV3 Chrome theme (Light)
+│   └── natural-dyes-dark/                         # Unpacked MV3 Chrome theme (Dark)
 └── scripts/
     ├── build_color_schemes.py
     ├── build_kvantum.py
     ├── build_plasma_theme.py
     ├── build_gtk_css.py
+    ├── build_chrome_theme.py
     ├── build_previews.py
     └── install.sh
 ```
@@ -97,6 +103,7 @@ python3 scripts/build_color_schemes.py
 python3 scripts/build_kvantum.py
 python3 scripts/build_plasma_theme.py
 python3 scripts/build_gtk_css.py
+python3 scripts/build_chrome_theme.py
 python3 scripts/build_previews.py
 ```
 
@@ -116,6 +123,11 @@ python3 scripts/build_previews.py
 ./scripts/install.sh --preview-dark
 ./scripts/install.sh --preview-light
 ```
+
+### Install Chrome / Chromium Theme
+1. Open `chrome://extensions` and enable **Developer mode** (top right).
+2. Click **Load unpacked** and select `chrome-theme/natural-dyes-light/` or `chrome-theme/natural-dyes-dark/`.
+3. Enable **Settings → Appearance → Use system title bar and borders** so Chrome pairs directly with KWin's Dancheong titlebar and caption buttons.
 
 ### Uninstall
 ```bash
