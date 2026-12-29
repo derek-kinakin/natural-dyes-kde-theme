@@ -44,7 +44,11 @@ A dual-variant (**Light & Dark**) desktop theme suite for **KDE Plasma 6** inspi
    - `23` SVGs per variant covering panels (solid/opaque/translucent), dialogs, desktop cards, tooltips, plasmoid headings, 6-state × 4-edge task buttons, buttons, viewitems, tabs, frames, lineedits, bar meters, and circular slider knobs.
 5. **Global Themes & Login Splash Screens** (`look-and-feel/org.naturaldyes.{light,dark}.desktop/`)
    - Changsal & 6-dye medallion SVG, smooth gradient splash with Plasma 6.8 stage contract, and `defaults` configuration.
-6. **GTK 3 & GTK 4 / Libadwaita CSS Overrides** (`gtk/gtk-{3,4}.0/natural-dyes-{light,dark}.css`)
+6. **Landscape Wallpapers** (`wallpaper/`) — exported at `1344×756`, Lanczos-upscaled `3840×2160` (4K), and `640×360` thumbnails:
+   - `NaturalDyesDark` *(default Dark)* — *Twilight Bukhansan & Giwa Eaves*
+   - `NaturalDyesLight` *(default Light)* — *Sunlit Hanji & Morning Peaks*
+   - `NaturalDyesLightEaves` *(Light alternate)* — *Morning Bukhansan & Giwa Eaves* (daylight twin of Dark default)
+7. **GTK 3 & GTK 4 / Libadwaita CSS Overrides** (`gtk/gtk-{3,4}.0/natural-dyes-{light,dark}.css`)
 
 ---
 
@@ -67,6 +71,10 @@ natural-dyes-kde-theme/
 ├── look-and-feel/
 │   ├── org.naturaldyes.light.desktop/             # Global Theme + Splash
 │   └── org.naturaldyes.dark.desktop/              # Global Theme + Splash
+├── wallpaper/
+│   ├── NaturalDyesDark/                           # Dark default (Bukhansan Twilight)
+│   ├── NaturalDyesLight/                          # Light default (Hanji Morning Peaks)
+│   └── NaturalDyesLightEaves/                     # Light alternate (Bukhansan Morning Eaves)
 ├── gtk/
 │   ├── gtk-3.0/natural-dyes-{light,dark}.css
 │   └── gtk-4.0/natural-dyes-{light,dark}.css

@@ -412,7 +412,13 @@ def build_variant(v: dict, is_dark: bool) -> None:
 """
     (out_dir / "metadata.json").write_text(metadata, encoding="utf-8")
 
-    plasmarc = """[AdaptiveTransparency]
+    plasmarc = f"""[Wallpaper]
+defaultWallpaperTheme={v['id']}
+defaultFileSuffix=.png
+defaultWidth=3840
+defaultHeight=2160
+
+[AdaptiveTransparency]
 enabled=true
 
 [ContrastEffect]

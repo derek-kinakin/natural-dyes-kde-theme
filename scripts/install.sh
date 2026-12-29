@@ -130,6 +130,13 @@ install_files() {
         cp -r "${REPO_ROOT}/look-and-feel/${laf}" "${DATA_HOME}/plasma/look-and-feel/${laf}"
     done
 
+    for wp in NaturalDyesDark NaturalDyesLight NaturalDyesLightEaves; do
+        echo "Installing Wallpaper -> ${DATA_HOME}/wallpapers/${wp}"
+        mkdir -p "${DATA_HOME}/wallpapers"
+        rm -rf "${DATA_HOME}/wallpapers/${wp}"
+        cp -r "${REPO_ROOT}/wallpaper/${wp}" "${DATA_HOME}/wallpapers/${wp}"
+    done
+
     echo "Installing GTK 3 & GTK 4 CSS files..."
     copy_gtk_files_only "${GTK3_DIR}"
     copy_gtk_files_only "${GTK4_DIR}"
@@ -193,6 +200,11 @@ apply_variant() {
         fi
     fi
 
+    if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f "${DATA_HOME}/wallpapers/${variant}/contents/images/3840x2160.png" ]]; then
+        echo "Applying Wallpaper: ${variant}"
+        plasma-apply-wallpaperimage "${DATA_HOME}/wallpapers/${variant}/contents/images/3840x2160.png" || true
+    fi
+
     if command -v qdbus6 >/dev/null 2>&1 && [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
         echo "Reloading KWin..."
         qdbus6 org.kde.KWin /KWin reconfigure || true
@@ -224,6 +236,7 @@ uninstall_files() {
     rm -rf "${CONFIG_HOME}/Kvantum/NaturalDyesLight" "${CONFIG_HOME}/Kvantum/NaturalDyesDark"
     rm -rf "${DATA_HOME}/plasma/desktoptheme/NaturalDyesLight" "${DATA_HOME}/plasma/desktoptheme/NaturalDyesDark"
     rm -rf "${DATA_HOME}/plasma/look-and-feel/org.naturaldyes.light.desktop" "${DATA_HOME}/plasma/look-and-feel/org.naturaldyes.dark.desktop"
+    rm -rf "${DATA_HOME}/wallpapers/NaturalDyesDark" "${DATA_HOME}/wallpapers/NaturalDyesLight" "${DATA_HOME}/wallpapers/NaturalDyesLightEaves"
     unlink_gtk_css "${GTK3_DIR}"
     unlink_gtk_css "${GTK4_DIR}"
     rm -f "${CACHE_DIR}"/plasma_theme_NaturalDyes*.kcache

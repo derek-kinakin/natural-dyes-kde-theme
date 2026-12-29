@@ -18,6 +18,9 @@ Theme=Gruvbox-Plus-Dark
 [plasmarc][Theme]
 name=NaturalDyesDark
 
+[Wallpaper]
+Image=NaturalDyesDark
+
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
 theme=kwin_decoration_natural_dyes
