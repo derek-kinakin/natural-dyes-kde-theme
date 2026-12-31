@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Korean Natural Dyes — Palette &amp; Role Workbench (Prototype 3)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Smooth Plastique 3D KDE Plasma 6 preview styling (zero textures) */
+    .kde-desktop {
+      background-color: var(--desk-bg);
+      background-image: var(--desk-pattern);
+      color: var(--ink-primary);
+      font-family: "Open Sans", "Noto Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    /* Smooth raised Plasma panel */
+    .kde-panel {
+      background-color: var(--window-bg);
+      color: var(--ink-primary);
+      background-image: var(--panel-grad);
+      border-top: 1px solid var(--border-light);
+      box-shadow: 0 -1px 0 var(--border-dark), inset 0 1px 0 var(--border-light);
+    }
+
+    /* Active window frame (Whistler-inspired smooth colored bevel) */
+    .kde-win-active {
+      background-color: var(--window-bg);
+      color: var(--ink-primary);
+      border: 1px solid var(--active-dark);
+      box-shadow:
+        0 0 0 1px var(--active-primary),
+        0 0 0 2px var(--border-light),
+        0 0 0 3px var(--active-dark),
+        0 14px 28px -6px var(--win-shadow),
+        0 4px 10px -2px var(--win-shadow);
+      border-radius: 6px 6px 4px 4px;
+      overflow: hidden;
+    }
+
+    /* Inactive background window frame */
+    .kde-win-inactive {
+      background-color: var(--inactive-header);
+      color: var(--ink-primary);
+      border: 1px solid var(--inactive-dark);
+      box-shadow:
+        0 0 0 1px var(--inactive-primary),
+        0 0 0 2px var(--border-mid),
+        0 6px 16px -4px var(--win-shadow-soft);
+      border-radius: 6px 6px 3px 3px;
+      overflow: hidden;
+    }
+
+    /* Two-zone smooth titlebars with subtle Sophora gold inlay hairline */
+    .kde-title-active {
+      background-color: var(--active-primary);
+      background-image: linear-gradient(90deg, var(--active-blend) 0%, var(--active-blend) 24%, var(--active-primary) 58%, var(--active-dark) 100%);
+      color: var(--active-text);
+      text-shadow: 0 1px 1px var(--title-text-shadow);
+      border-bottom: 2px solid var(--titlebar-inlay);
+      box-shadow: inset 0 1px 0 var(--title-gloss), 0 1px 0 var(--active-dark);
+    }
+
+    .kde-title-inactive {
+      background-color: var(--inactive-primary);
+      background-image: linear-gradient(90deg, var(--inactive-blend) 0%, var(--inactive-blend) 24%, var(--inactive-primary) 62%, var(--inactive-dark) 100%);
+      color: var(--inactive-text);
+      text-shadow: 0 1px 1px var(--title-text-shadow);
+      border-bottom: 1px solid var(--inactive-inlay);
+      box-shadow: inset 0 1px 0 var(--title-gloss-soft), 0 1px 0 var(--inactive-dark);
+    }
+
+    /* Flattened titlebar-blended window control buttons */
+    .kde-wm-btn {
+      width: 24px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      border: 1px solid var(--wm-btn-border);
+      background: linear-gradient(180deg, var(--wm-btn-top) 0%, var(--wm-btn-bot) 100%);
+      color: var(--active-text);
+      box-shadow: inset 0 1px 0 var(--title-gloss);
+      transition: filter 110ms ease, background 110ms ease, transform 80ms ease;
+      cursor: pointer;
+    }
+    .kde-wm-btn:hover {
+      filter: brightness(1.15);
+    }
+    .kde-wm-btn:active {
+      background: linear-gradient(180deg, var(--wm-btn-bot) 0%, var(--wm-btn-top) 100%);
+      box-shadow: inset 0 1px 2px var(--win-shadow-soft);
+      transform: translateY(0.5px);
+    }
+    .kde-wm-btn-inactive {
+      width: 22px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      border: 1px solid var(--wm-inact-border);
+      background: linear-gradient(180deg, var(--wm-inact-top) 0%, var(--wm-inact-bot) 100%);
+      color: var(--inactive-text);
+      opacity: 0.92;
+    }
+    .kde-wm-btn-close:hover,
+    .kde-wm-btn-close.is-demo-hover {
+      background: linear-gradient(180deg, var(--close-hover-top) 0%, var(--close-hover-bot) 100%);
+      border-color: var(--inactive-dark);
+      filter: none;
+    }
+
+    /* Smooth Menubar & Toolbar */
+    .kde-menubar {
+      background-color: var(--header-bg);
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-mid);
+      box-shadow: inset 0 1px 0 var(--border-light);
+    }
+    .kde-toolbar {
+      background-color: var(--window-bg);
+      color: var(--ink-primary);
+      background-image: linear-gradient(180deg, var(--window-bg) 0%, var(--window-alt) 100%);
+      border-bottom: 1px solid var(--border-mid);
+      box-shadow: inset 0 1px 0 var(--border-light);
+    }
+
+    /* Plastique 3D Buttons */
+    .plastique-btn {
+      background: linear-gradient(180deg, var(--button-top) 0%, var(--button-bg) 52%, var(--button-bot) 100%);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-dark);
+      box-shadow:
+        inset 0 1px 0 var(--border-light),
+        inset 0 -1px 0 var(--button-inner-shade),
+        0 1px 1px var(--win-shadow-soft);
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-size: 12px;
+      line-height: 1.3;
+      font-weight: 500;
+      cursor: pointer;
+      transition: filter 100ms ease, border-color 100ms ease, box-shadow 100ms ease;
+    }
+    .plastique-btn:hover,
+    .plastique-btn.is-demo-hover {
+      border-color: var(--hover-accent);
+      box-shadow:
+        inset 0 1px 0 var(--border-light),
+        0 0 0 1px var(--hover-ring),
+        0 1px 2px var(--win-shadow-soft);
+      filter: brightness(1.03);
+    }
+    .plastique-btn:active,
+    .plastique-btn.is-pressed {
+      background: linear-gradient(180deg, var(--button-bot) 0%, var(--button-bg) 55%, var(--button-top) 100%);
+      border-color: var(--border-dark);
+      box-shadow: inset 0 1px 3px var(--win-shadow-soft), 0 1px 0 var(--border-light);
+      padding-top: 5px;
+      padding-bottom: 3px;
+    }
+    .plastique-btn:disabled {
+      color: var(--ink-disabled);
+      border-color: var(--border-mid);
+      background: var(--window-alt);
+      box-shadow: none;
+      cursor: not-allowed;
+      filter: none;
+    }
+
+    .plastique-btn-primary {
+      background: linear-gradient(180deg, var(--btn-primary-top) 0%, var(--btn-primary-mid) 54%, var(--btn-primary-bot) 100%);
+      color: var(--btn-primary-text);
+      border: 1px solid var(--btn-primary-bot);
+      box-shadow:
+        inset 0 1px 0 var(--title-gloss),
+        0 1px 2px var(--win-shadow-soft);
+      border-radius: 3px;
+      padding: 4px 11px;
+      font-size: 12px;
+      line-height: 1.3;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .plastique-btn-primary:hover {
+      filter: brightness(1.07);
+    }
+    .plastique-btn-primary:active {
+      background: linear-gradient(180deg, var(--btn-primary-bot) 0%, var(--btn-primary-mid) 100%);
+      box-shadow: inset 0 2px 3px var(--win-shadow-soft);
+      padding-top: 5px;
+      padding-bottom: 3px;
+    }
+
+    /* Recessed Plastique Input & Select (5px horizontal padding) */
+    .plastique-input {
+      background-color: var(--view-bg);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-dark);
+      border-radius: 3px;
+      padding: 4px 5px;
+      font-size: 12px;
+      box-shadow: inset 0 1px 2px var(--inset-shadow), 0 1px 0 var(--border-light);
+      outline: none;
+    }
+    .plastique-input:focus,
+    .plastique-input.is-demo-focus {
+      border-color: var(--focus-accent);
+      box-shadow:
+        inset 0 1px 2px var(--inset-shadow),
+        0 0 0 2px var(--focus-ring);
+    }
+    .plastique-input option {
+      background-color: var(--view-bg);
+      color: var(--ink-primary);
+    }
+
+    /* Attached Plastique Tabs with 3px dye accent stripe */
+    .plastique-tab {
+      background: linear-gradient(180deg, var(--button-bg) 0%, var(--window-alt) 100%);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-mid);
+      border-bottom: 1px solid var(--border-dark);
+      border-radius: 4px 4px 0 0;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      position: relative;
+      top: 1px;
+    }
+    .plastique-tab:hover {
+      color: var(--ink-primary);
+      border-color: var(--hover-accent);
+    }
+    .plastique-tab.is-active {
+      background: var(--window-bg);
+      color: var(--ink-primary);
+      font-weight: 600;
+      border-color: var(--border-dark);
+      border-bottom-color: var(--window-bg);
+      box-shadow: inset 0 3px 0 var(--tab-accent), inset 0 4px 0 var(--border-light);
+      z-index: 2;
+    }
+    .plastique-tab-panel {
+      background-color: var(--window-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 0 3px 3px 3px;
+      box-shadow: inset 0 1px 0 var(--border-light);
+    }
+
+    /* Custom Checkbox & Radio (Dancheong Pine or Indigo per preset) */
+    .plastique-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 2px;
+      border: 1px solid var(--border-dark);
+      background-color: var(--view-bg);
+      box-shadow: inset 0 1px 2px var(--inset-shadow), 0 1px 0 var(--border-light);
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .plastique-check:checked {
+      background: linear-gradient(180deg, var(--check-top) 0%, var(--check-mid) 55%, var(--check-bot) 100%);
+      border-color: var(--check-bot);
+      box-shadow: inset 0 1px 0 var(--title-gloss);
+    }
+    .plastique-check:checked::after {
+      content: "";
+      width: 8px;
+      height: 5px;
+      border-left: 2px solid var(--check-fg);
+      border-bottom: 2px solid var(--check-fg);
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+
+    .plastique-radio {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-dark);
+      background-color: var(--view-bg);
+      box-shadow: inset 0 1px 2px var(--inset-shadow), 0 1px 0 var(--border-light);
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .plastique-radio:checked {
+      border-color: var(--check-bot);
+    }
+    .plastique-radio:checked::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, var(--check-top), var(--check-mid) 65%, var(--check-bot));
+    }
+
+    /* Grooved Plastique Range Slider with filled colored active track */
+    .plastique-range-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 18px;
+    }
+    .plastique-range-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 7px;
+      border-radius: 4px;
+      background-color: var(--scroll-trough);
+      border: 1px solid var(--border-dark);
+      box-shadow: inset 0 1px 2px var(--inset-shadow), 0 1px 0 var(--border-light);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .plastique-range-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--slider-fill-start) 0%, var(--slider-fill-end) 100%);
+      box-shadow: inset 0 1px 0 var(--title-gloss);
+    }
+    .plastique-range {
+      -webkit-appearance: none;
+      appearance: none;
+      position: relative;
+      width: 100%;
+      height: 18px;
+      background: transparent;
+      outline: none;
+      cursor: pointer;
+      margin: 0;
+    }
+    .plastique-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 18px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--button-top) 0%, var(--button-bg) 52%, var(--button-bot) 100%);
+      border: 1px solid var(--border-dark);
+      box-shadow: inset 0 1px 0 var(--border-light), 0 1px 2px var(--win-shadow-soft);
+    }
+    .plastique-range::-webkit-slider-thumb:hover {
+      border-color: var(--hover-accent);
+    }
+    .plastique-range::-moz-range-thumb {
+      width: 14px;
+      height: 18px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--button-top) 0%, var(--button-bg) 52%, var(--button-bot) 100%);
+      border: 1px solid var(--border-dark);
+      box-shadow: inset 0 1px 0 var(--border-light), 0 1px 2px var(--win-shadow-soft);
+    }
+
+    /* Progress bar (silk gradient!) */
+    .plastique-progress-track {
+      height: 14px;
+      border-radius: 3px;
+      background-color: var(--scroll-trough);
+      border: 1px solid var(--border-dark);
+      box-shadow: inset 0 1px 2px var(--inset-shadow), 0 1px 0 var(--border-light);
+      overflow: hidden;
+      padding: 1px;
+    }
+    .plastique-progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--progress-fill-start) 0%, var(--progress-fill-end) 100%);
+      box-shadow: inset 0 1px 0 var(--title-gloss);
+      transition: width 140ms ease;
+    }
+
+    /* 16px Plastique Scrollbar with Gallnut-tinted trough */
+    .plastique-scrollbar {
+      width: 16px;
+      background-color: var(--scroll-trough);
+      border-left: 1px solid var(--border-mid);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .plastique-scroll-arrow {
+      width: 15px;
+      height: 15px;
+      background: linear-gradient(180deg, var(--button-top) 0%, var(--button-bg) 55%, var(--button-bot) 100%);
+      border-bottom: 1px solid var(--border-mid);
+      box-shadow: inset 0 1px 0 var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+    }
+    .plastique-scroll-arrow.bottom {
+      border-bottom: none;
+      border-top: 1px solid var(--border-mid);
+    }
+    .plastique-scroll-thumb {
+      margin: 1px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--button-top) 0%, var(--button-bg) 52%, var(--button-bot) 100%);
+      border: 1px solid var(--border-dark);
+      box-shadow: inset 1px 1px 0 var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 110ms ease;
+    }
+    .plastique-scroll-thumb:hover {
+      border-color: var(--scroll-hover);
+    }
+    .grip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 2px);
+      gap: 2px;
+    }
+    .grip-dot {
+      width: 2px;
+      height: 2px;
+      border-radius: 1px;
+      background-color: var(--border-dark);
+      box-shadow: 0.5px 0.5px 0 var(--border-light);
+    }
+
+    /* Taskbar buttons */
+    .kde-task-btn {
+      background: linear-gradient(180deg, var(--button-top) 0%, var(--button-bg) 55%, var(--button-bot) 100%);
+      border: 1px solid var(--border-dark);
+      border-radius: 3px;
+      color: var(--ink-primary);
+      box-shadow: inset 0 1px 0 var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+    .kde-task-btn.active {
+      background: linear-gradient(180deg, var(--active-soft-top) 0%, var(--active-soft-bot) 100%);
+      border-color: var(--active-dark);
+      font-weight: 600;
+    }
+    .kde-task-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--active-blend), var(--active-primary), var(--active-dark));
+    }
+    .kde-task-btn.inactive-open::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--inactive-blend), var(--inactive-primary));
+    }
+    .kde-task-btn.urgent::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--urgent-accent), var(--hover-accent));
+    }
+
+    /* Tooltip */
+    .kde-tooltip {
+      background-color: var(--tooltip-bg);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-dark);
+      border-left: 3px solid var(--urgent-accent);
+      box-shadow: inset 0 1px 0 var(--border-light), 0 4px 10px -2px var(--win-shadow-soft);
+      border-radius: 3px;
+    }
+
+    /* Unfocused selection wash (Gallnut warm-taupe) */
+    .kde-row-unfocused {
+      background: linear-gradient(180deg, var(--unfocused-top) 0%, var(--unfocused-bot) 100%);
+      color: var(--ink-primary);
+      border-top: 1px solid var(--unfocused-border);
+      border-bottom: 1px solid var(--unfocused-border);
+    }
+
+    /* Recessed group box */
+    .kde-groove-box {
+      background-color: var(--scroll-trough);
+      border: 1px solid var(--border-mid);
+      box-shadow: inset 0 1px 2px var(--inset-shadow), 0 1px 0 var(--border-light);
+      border-radius: 3px;
+    }
+
+    /* Toast */
+    #copy-toast {
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-full">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight">Korean Natural Dyes — Palette &amp; Role Workbench</h1>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">Prototype 3 · Smooth Chrome</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          <strong>Indigo + Sappan</strong> locked in on smooth Plastique chrome. Compare <strong>3 lighter Dark Mode bases</strong> and <strong>3 multi-dye distribution strategies</strong> that bring all 6 Korean dyes into everyday controls.
+        </p>
+      </div>
+      <div class="text-xs text-[var(--muted-foreground)] shrink-0">
+        Zero textures · Zero pure white/black/neutral grey · Click any swatch to copy
+      </div>
+    </header>
+
+    <!-- Sticky Control Bar -->
+    <section class="sticky top-2 z-30 bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 shadow-sm flex flex-col gap-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4">
+        <!-- Dark Mode Base Tone -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
+          <span class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider shrink-0">Dark Base Tone</span>
+          <div id="darkbase-controls" class="flex flex-wrap gap-1.5" role="group" aria-label="Dark Base Tone"></div>
+        </div>
+
+        <div class="hidden lg:block w-px h-6 bg-[var(--border)]"></div>
+
+        <!-- Layout View selector -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 lg:ml-auto shrink-0">
+          <span class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider shrink-0">Layout</span>
+          <div id="layout-controls" class="flex flex-wrap gap-1.5" role="group" aria-label="Layout View"></div>
+        </div>
+      </div>
+
+      <div class="border-t border-[var(--border)] pt-2.5 flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
+        <span class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider shrink-0">Color Distribution</span>
+        <div id="dist-controls" class="flex flex-wrap gap-1.5" role="group" aria-label="Color Distribution Strategy"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic "Where Each Dye Lives in KDE Plasma 6" Role Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Where Each Dye Lives in KDE Plasma 6</h2>
+        <span id="role-strip-caption" class="text-xs text-[var(--muted-foreground)]"></span>
+      </div>
+      <div id="role-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5"></div>
+    </section>
+
+    <!-- Side-by-Side Smooth Desktop Preview Grid -->
+    <section id="preview-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-5"></section>
+
+    <!-- Live Swatch & WCAG Contrast Audit Section -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+        <div>
+          <h2 class="text-sm font-semibold">Live Token Swatches &amp; WCAG Contrast Audit</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Updates live with your selected Dark Base Tone and Color Distribution preset. Click any swatch to copy its hex value.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">AAA ≥ 7.0</span>
+          <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">AA ≥ 4.5</span>
+          <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">AA Lg ≥ 3.0</span>
+        </div>
+      </div>
+
+      <div id="audit-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-5"></div>
+    </section>
+  </div>
+
+  <!-- Copy Toast -->
+  <div id="copy-toast" class="fixed bottom-4 right-4 z-50 px-3 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)] shadow-md opacity-0 translate-y-2 pointer-events-none">
+    Copied <span id="copy-toast-hex" class="font-mono"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Light Base ("Hanok Granite & Hanji", Smooth Chrome)
+    // Zero pure white, zero pure black, zero neutral R=G=B greys
+    // =========================================================================
+    const LIGHT_BASE = {
+      id: "light",
+      label: "Light Mode",
+      subtitle: "Hanok Granite & Hanji",
+      desk_bg: "#D5CEC1",
+      view_bg: "#F5F1E8",
+      view_alt: "#ECE7DC",
+      window_bg: "#E4DFD5",
+      window_alt: "#D8D2C6",
+      header_bg: "#DDD7CB",
+      tooltip_bg: "#F7F2E6",
+      button_top: "#F1ECE2",
+      button_bg: "#E5DFD4",
+      button_bot: "#D2CBBF",
+      border_light: "#F6F2E9",
+      border_mid: "#BDB6A9",
+      border_dark: "#7A7268",
+      ink_primary: "#26211D",
+      ink_secondary: "#59524B",
+      ink_disabled: "#8A8279",
+      inactive_header: "#EAE0DE",
+      gallnut_wash_top: "#E5DDD2",
+      gallnut_wash_bot: "#D8CEC0",
+      gallnut_wash_border: "#B5A694",
+      gallnut_trough: "#D5CCC0",
+      link: "#26526B",
+      visited: "#6F4D63",
+      positive: "#2E6B57",
+      neutral: "#A85513",
+      negative: "#9E2326",
+      sophora_text_on_view: "#8F6008",
+      wm_btn_border: "rgba(246, 242, 233, 0.42)",
+      wm_btn_top: "rgba(246, 242, 233, 0.24)",
+      wm_btn_bot: "rgba(33, 28, 24, 0.16)",
+      wm_inact_border: "rgba(246, 242, 233, 0.30)",
+      wm_inact_top: "rgba(246, 242, 233, 0.16)",
+      wm_inact_bot: "rgba(33, 28, 24, 0.12)",
+      close_hover_top: "#C74745",
+      close_hover_bot: "#8F2022",
+      title_gloss: "rgba(246, 242, 233, 0.40)",
+      title_gloss_soft: "rgba(246, 242, 233, 0.26)",
+      title_text_shadow: "rgba(24, 20, 16, 0.46)",
+      win_shadow: "rgba(33, 28, 24, 0.24)",
+      win_shadow_soft: "rgba(33, 28, 24, 0.14)",
+      inset_shadow: "rgba(33, 28, 24, 0.15)",
+      button_inner_shade: "rgba(33, 28, 24, 0.08)",
+      panel_grad: "linear-gradient(180deg, rgba(246, 242, 233, 0.50) 0%, rgba(216, 210, 198, 0.58) 100%)",
+      desk_pattern: "radial-gradient(circle at 18% 22%, rgba(246, 242, 233, 0.48), transparent 55%), radial-gradient(circle at 82% 78%, rgba(122, 114, 104, 0.22), transparent 52%)"
+    };
+
+    // =========================================================================
+    // Three Elevated Dark Mode Bases (Noticeably Less Black!)
+    // =========================================================================
+    const DARK_BASES = {
+      plinth: {
+        id: "plinth",
+        name: "Museum Plinth Stone",
+        short: "Plinth Stone",
+        source: "IMG_5728 & IMG_5723",
+        swatch: "#443F3A",
+        label: "Dark Mode",
+        subtitle: "Museum Plinth Stone",
+        desk_bg: "#2B2824",
+        view_bg: "#34302C",
+        view_alt: "#3B3632",
+        window_bg: "#443F3A",
+        window_alt: "#4F4943",
+        header_bg: "#4A443E",
+        tooltip_bg: "#524C45",
+        button_top: "#5E574F",
+        button_bg: "#514B44",
+        button_bot: "#3F3A34",
+        border_light: "#6B635A",
+        border_mid: "#59524A",
+        border_dark: "#26221E",
+        ink_primary: "#F3EDE0",
+        ink_secondary: "#CCC3B5",
+        ink_disabled: "#9E9589",
+        inactive_header: "#4E3D3B",
+        gallnut_wash_top: "#544B43",
+        gallnut_wash_bot: "#4B433B",
+        gallnut_wash_border: "#736559",
+        gallnut_trough: "#39342F",
+        link: "#8CC6E2",
+        visited: "#CFA9C2",
+        positive: "#7AC4A8",
+        neutral: "#F0A85B",
+        negative: "#F5928E",
+        sophora_text_on_view: "#F2C446",
+        wm_btn_border: "rgba(243, 237, 224, 0.30)",
+        wm_btn_top: "rgba(243, 237, 224, 0.20)",
+        wm_btn_bot: "rgba(32, 28, 24, 0.24)",
+        wm_inact_border: "rgba(243, 237, 224, 0.22)",
+        wm_inact_top: "rgba(243, 237, 224, 0.14)",
+        wm_inact_bot: "rgba(32, 28, 24, 0.20)",
+        close_hover_top: "#C74F4D",
+        close_hover_bot: "#8A282A",
+        title_gloss: "rgba(243, 237, 224, 0.28)",
+        title_gloss_soft: "rgba(243, 237, 224, 0.18)",
+        title_text_shadow: "rgba(24, 20, 17, 0.56)",
+        win_shadow: "rgba(24, 20, 17, 0.44)",
+        win_shadow_soft: "rgba(24, 20, 17, 0.28)",
+        inset_shadow: "rgba(24, 20, 17, 0.32)",
+        button_inner_shade: "rgba(24, 20, 17, 0.20)",
+        panel_grad: "linear-gradient(180deg, rgba(107, 99, 90, 0.34) 0%, rgba(38, 34, 30, 0.36) 100%)",
+        desk_pattern: "radial-gradient(circle at 20% 20%, rgba(107, 99, 90, 0.26), transparent 55%), radial-gradient(circle at 80% 80%, rgba(28, 24, 21, 0.38), transparent 55%)"
+      },
+      giwa: {
+        id: "giwa",
+        name: "Giwa Clay Slate",
+        short: "Giwa Slate",
+        source: "IMG_5704 roof tiles",
+        swatch: "#3C454D",
+        label: "Dark Mode",
+        subtitle: "Giwa Clay Slate",
+        desk_bg: "#242A30",
+        view_bg: "#2E353B",
+        view_alt: "#353D44",
+        window_bg: "#3C454D",
+        window_alt: "#46505A",
+        header_bg: "#414B54",
+        tooltip_bg: "#4A555F",
+        button_top: "#55616D",
+        button_bg: "#49545E",
+        button_bot: "#363F47",
+        border_light: "#62707D",
+        border_mid: "#515D68",
+        border_dark: "#1F252A",
+        ink_primary: "#F2ECE0",
+        ink_secondary: "#C3CCD4",
+        ink_disabled: "#939FA9",
+        inactive_header: "#46393C",
+        gallnut_wash_top: "#4C4742",
+        gallnut_wash_bot: "#423E3A",
+        gallnut_wash_border: "#6D6258",
+        gallnut_trough: "#333B42",
+        link: "#92CBE8",
+        visited: "#CFA9C2",
+        positive: "#7AC4A8",
+        neutral: "#F0A85B",
+        negative: "#F5928E",
+        sophora_text_on_view: "#F2C446",
+        wm_btn_border: "rgba(242, 236, 224, 0.30)",
+        wm_btn_top: "rgba(242, 236, 224, 0.20)",
+        wm_btn_bot: "rgba(22, 27, 32, 0.24)",
+        wm_inact_border: "rgba(242, 236, 224, 0.22)",
+        wm_inact_top: "rgba(242, 236, 224, 0.14)",
+        wm_inact_bot: "rgba(22, 27, 32, 0.20)",
+        close_hover_top: "#C74F4D",
+        close_hover_bot: "#8A282A",
+        title_gloss: "rgba(242, 236, 224, 0.28)",
+        title_gloss_soft: "rgba(242, 236, 224, 0.18)",
+        title_text_shadow: "rgba(20, 24, 29, 0.56)",
+        win_shadow: "rgba(20, 24, 29, 0.46)",
+        win_shadow_soft: "rgba(20, 24, 29, 0.28)",
+        inset_shadow: "rgba(20, 24, 29, 0.34)",
+        button_inner_shade: "rgba(20, 24, 29, 0.22)",
+        panel_grad: "linear-gradient(180deg, rgba(98, 112, 125, 0.30) 0%, rgba(31, 37, 42, 0.36) 100%)",
+        desk_pattern: "radial-gradient(circle at 20% 20%, rgba(98, 112, 125, 0.24), transparent 55%), radial-gradient(circle at 80% 80%, rgba(22, 27, 32, 0.40), transparent 55%)"
+      },
+      walnut: {
+        id: "walnut",
+        name: "Hanok Walnut",
+        short: "Hanok Walnut",
+        source: "IMG_5712 timber",
+        swatch: "#3B3530",
+        label: "Dark Mode",
+        subtitle: "Hanok Walnut",
+        desk_bg: "#231F1C",
+        view_bg: "#2D2824",
+        view_alt: "#342E2A",
+        window_bg: "#3B3530",
+        window_alt: "#463F39",
+        header_bg: "#413A34",
+        tooltip_bg: "#4B433C",
+        button_top: "#554D45",
+        button_bg: "#48413A",
+        button_bot: "#36312C",
+        border_light: "#645B52",
+        border_mid: "#524A42",
+        border_dark: "#1D1916",
+        ink_primary: "#F2ECE0",
+        ink_secondary: "#C6BDB0",
+        ink_disabled: "#968D81",
+        inactive_header: "#463533",
+        gallnut_wash_top: "#4E443C",
+        gallnut_wash_bot: "#443B34",
+        gallnut_wash_border: "#6E5F53",
+        gallnut_trough: "#322C28",
+        link: "#89C2DE",
+        visited: "#C9A2BC",
+        positive: "#74BD9F",
+        neutral: "#EDA253",
+        negative: "#F28A86",
+        sophora_text_on_view: "#F0BF3E",
+        wm_btn_border: "rgba(242, 236, 224, 0.30)",
+        wm_btn_top: "rgba(242, 236, 224, 0.20)",
+        wm_btn_bot: "rgba(24, 20, 17, 0.26)",
+        wm_inact_border: "rgba(242, 236, 224, 0.22)",
+        wm_inact_top: "rgba(242, 236, 224, 0.14)",
+        wm_inact_bot: "rgba(24, 20, 17, 0.22)",
+        close_hover_top: "#C74F4D",
+        close_hover_bot: "#8A282A",
+        title_gloss: "rgba(242, 236, 224, 0.28)",
+        title_gloss_soft: "rgba(242, 236, 224, 0.18)",
+        title_text_shadow: "rgba(20, 17, 14, 0.58)",
+        win_shadow: "rgba(20, 17, 14, 0.46)",
+        win_shadow_soft: "rgba(20, 17, 14, 0.28)",
+        inset_shadow: "rgba(20, 17, 14, 0.34)",
+        button_inner_shade: "rgba(20, 17, 14, 0.22)",
+        panel_grad: "linear-gradient(180deg, rgba(100, 91, 82, 0.32) 0%, rgba(29, 25, 22, 0.38) 100%)",
+        desk_pattern: "radial-gradient(circle at 20% 20%, rgba(100, 91, 82, 0.24), transparent 55%), radial-gradient(circle at 80% 80%, rgba(20, 17, 14, 0.42), transparent 55%)"
+      }
+    };
+
+    // =========================================================================
+    // Full 6-Dye Korean Natural Palette (Indigo + Sappan locked in)
+    // =========================================================================
+    const DYES = {
+      light: {
+        indigo: { dark: "#1E4054", primary: "#2C5770", blend: "#3E6E8A", softTop: "#D3E3EC", softBot: "#BCD4E2", text: "#F5F1E8" },
+        sappan: { dark: "#6A1618", primary: "#8E2426", blend: "#A4393A", text: "#F7EFEA" },
+        onion: { dark: "#843D0A", primary: "#A64F0E", bright: "#D97C26", ring: "rgba(181, 91, 20, 0.30)", hoverRing: "rgba(181, 91, 20, 0.22)", text: "#FAF5EC" },
+        sophora: { deep: "#B57C0A", primary: "#D99B16", bright: "#EDB82A", textDark: "#26211D" },
+        gallnut: { dark: "#5E4A3C", primary: "#7C6352", mid: "#A88D7A" },
+        dancheong: { dark: "#1F4F3F", primary: "#2E6B57", blend: "#468A73", text: "#F5F1E8" }
+      },
+      dark: {
+        indigo: { dark: "#22455A", primary: "#33607A", blend: "#43738F", softTop: "#2E4554", softBot: "#273B48", text: "#F5F1E8" },
+        sappan: { dark: "#5E1C1E", primary: "#802B2D", blend: "#9A3D3F", text: "#F2E9E4" },
+        onion: { dark: "#803C0B", primary: "#A45011", bright: "#E38D38", ring: "rgba(227, 141, 56, 0.36)", hoverRing: "rgba(227, 141, 56, 0.28)", text: "#FAF5EC" },
+        sophora: { deep: "#BD8514", primary: "#E3AA24", bright: "#F2C446", textDark: "#231F1C" },
+        gallnut: { dark: "#4D3F35", primary: "#6D594B", mid: "#9C8472" },
+        dancheong: { dark: "#255746", primary: "#367A63", blend: "#509A80", text: "#F5F1E8" }
+      }
+    };
+
+    // =========================================================================
+    // Three Multi-Dye Distribution Strategies
+    // =========================================================================
+    const DISTRIBUTIONS = [
+      {
+        id: "balanced",
+        name: "Balanced Craft (6 Dyes)",
+        recommended: true,
+        summary: "Indigo leads structure, Sophora trims tabs & titlebars, Onion Skin handles hover/focus & warm meters, Dancheong Pine powers checked toggles, Gallnut softens unfocused rows & troughs.",
+        roles: {
+          indigo: "Titlebar, primary button, focused selection, active taskbar, links",
+          sappan: "Inactive titlebar & taskbar, close-button hover, error alerts",
+          onion: "Hover borders, focus ring, slider track, progress start, warnings",
+          sophora: "Active tab stripe, titlebar inlay, progress end, urgent task, tooltip",
+          gallnut: "Unfocused selection wash & recessed scrollbar/groove troughs",
+          dancheong: "Checked checkboxes & radios, positive status & tray OK"
+        }
+      },
+      {
+        id: "warm-silk",
+        name: "Warm Silk Pop",
+        recommended: false,
+        summary: "Brings burnished Onion Skin forward onto primary CTA buttons and Sophora Gold onto slider & progress meters for a rich royal-silk palette.",
+        roles: {
+          indigo: "Titlebar, focused selection, checked toggles, active taskbar, links",
+          sappan: "Inactive titlebar & taskbar, close-button hover, error alerts",
+          onion: "Primary CTA button, hover borders, scrollbar hover, warnings",
+          sophora: "Active tab stripe, slider track, progress bar, titlebar inlay, urgent task",
+          gallnut: "Unfocused selection wash & recessed scrollbar/groove troughs",
+          dancheong: "Positive status badges & healthy tray meters"
+        }
+      },
+      {
+        id: "restrained",
+        name: "Restrained Classic",
+        recommended: false,
+        summary: "Closest to classic desktop restraint: Indigo carries selection, primary buttons, toggles & sliders, while Onion Skin & Sophora appear as targeted accents.",
+        roles: {
+          indigo: "Titlebar, primary CTA, selection, toggles, slider track, active taskbar",
+          sappan: "Inactive titlebar & taskbar, close-button hover, error alerts",
+          onion: "Progress bar fill, hover & focus borders, neutral warnings",
+          sophora: "Active tab stripe, titlebar inlay, urgent task badge, tooltip marker",
+          gallnut: "Unfocused selection wash & recessed scrollbar/groove troughs",
+          dancheong: "Positive status badges & healthy tray meters"
+        }
+      }
+    ];
+
+    const DYE_META = [
+      { key: "indigo", name: "Indigo", kr: "쪽" },
+      { key: "sappan", name: "Sappan", kr: "소목" },
+      { key: "onion", name: "Onion Skin", kr: "양파껍질" },
+      { key: "sophora", name: "Sophora", kr: "괴화" },
+      { key: "gallnut", name: "Gallnut", kr: "오배자" },
+      { key: "dancheong", name: "Dancheong", kr: "단청" }
+    ];
+
+    const LAYOUTS = [
+      { id: "both", label: "Side-by-Side" },
+      { id: "light", label: "Light Only" },
+      { id: "dark", label: "Dark Only" }
+    ];
+
+    // =========================================================================
+    // State
+    // =========================================================================
+    const state = {
+      darkBaseId: "plinth",
+      distId: "balanced",
+      layout: "both",
+      activeTabs: { light: "widgets", dark: "widgets" },
+      sliderValues: { light: 64, dark: 64 }
+    };
+
+    function getBase(modeId) {
+      return modeId === "light" ? LIGHT_BASE : DARK_BASES[state.darkBaseId];
+    }
+
+    function getDistribution() {
+      return DISTRIBUTIONS.find((d) => d.id === state.distId) || DISTRIBUTIONS[0];
+    }
+
+    // Crisp 10x10 SVG glyphs for titlebar window controls
+    function wmIcon(kind) {
+      if (kind === "min") {
+        return `<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><line x1="1.5" y1="7.5" x2="8.5" y2="7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+      }
+      if (kind === "max") {
+        return `<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.75" y="1.75" width="6.5" height="6.5" fill="none" stroke="currentColor" stroke-width="1.4" rx="0.5"/></svg>`;
+      }
+      return `<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 2.2L7.8 7.8M7.8 2.2L2.2 7.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+    }
+
+    // =========================================================================
+    // WCAG Luminance & Contrast Helpers
+    // =========================================================================
+    function relLuminance(hex) {
+      const clean = hex.replace("#", "");
+      const rgb = [0, 2, 4].map((i) => parseInt(clean.slice(i, i + 2), 16) / 255);
+      const lin = rgb.map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+      return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+    }
+
+    function contrastRatio(hexA, hexB) {
+      const l1 = relLuminance(hexA);
+      const l2 = relLuminance(hexB);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function wcagBadge(ratio) {
+      if (ratio >= 7) return { label: "AAA", tone: "border-[var(--success)] text-[var(--success)]" };
+      if (ratio >= 4.5) return { label: "AA", tone: "border-[var(--primary)] text-[var(--primary)]" };
+      if (ratio >= 3) return { label: "AA Lg", tone: "border-[var(--warning)] text-[var(--warning)]" };
+      return { label: "Low", tone: "border-[var(--error)] text-[var(--error)]" };
+    }
+
+    // =========================================================================
+    // Copy to Clipboard + Toast
+    // =========================================================================
+    let toastTimer = null;
+    function copyHex(hex) {
+      const show = () => {
+        const toast = document.getElementById("copy-toast");
+        document.getElementById("copy-toast-hex").textContent = hex;
+        toast.classList.remove("opacity-0", "translate-y-2");
+        toast.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-2");
+          toast.classList.remove("opacity-100", "translate-y-0");
+        }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(hex).then(show).catch(show);
+      } else {
+        show();
+      }
+    }
+
+    // =========================================================================
+    // Scoped CSS Variables Map per Pane (Mode + Distribution Strategy)
+    // =========================================================================
+    function getPaneTokens(modeId) {
+      const base = getBase(modeId);
+      const d = DYES[modeId];
+      const dist = state.distId;
+
+      // Primary button CTA color
+      const primaryBtn = dist === "warm-silk"
+        ? { top: d.onion.bright, mid: d.onion.primary, bot: d.onion.dark, text: d.onion.text }
+        : { top: d.indigo.blend, mid: d.indigo.primary, bot: d.indigo.dark, text: d.indigo.text };
+
+      // Checkboxes & radio toggles
+      const toggle = dist === "balanced"
+        ? { top: d.dancheong.blend, mid: d.dancheong.primary, bot: d.dancheong.dark, fg: d.dancheong.text }
+        : { top: d.indigo.blend, mid: d.indigo.primary, bot: d.indigo.dark, fg: d.indigo.text };
+
+      // Slider active fill
+      const sliderFill = dist === "balanced"
+        ? { start: d.onion.primary, end: d.onion.bright }
+        : dist === "warm-silk"
+          ? { start: d.sophora.deep, end: d.sophora.bright }
+          : { start: d.indigo.dark, end: d.indigo.blend };
+
+      // Progress bar fill
+      const progressFill = dist === "balanced"
+        ? { start: d.onion.primary, end: d.sophora.bright }
+        : dist === "warm-silk"
+          ? { start: d.sophora.primary, end: d.sophora.bright }
+          : { start: d.onion.dark, end: d.onion.bright };
+
+      // Hover & focus border accent (Onion Skin across all 3 presets)
+      const hoverAccent = modeId === "light" ? d.onion.primary : d.onion.bright;
+      const focusAccent = modeId === "light" ? d.onion.primary : d.onion.bright;
+
+      return {
+        primaryBtn,
+        toggle,
+        sliderFill,
+        progressFill,
+        vars: {
+          "--desk-bg": base.desk_bg,
+          "--desk-pattern": base.desk_pattern,
+          "--panel-grad": base.panel_grad,
+          "--view-bg": base.view_bg,
+          "--view-alt": base.view_alt,
+          "--window-bg": base.window_bg,
+          "--window-alt": base.window_alt,
+          "--header-bg": base.header_bg,
+          "--tooltip-bg": base.tooltip_bg,
+          "--button-top": base.button_top,
+          "--button-bg": base.button_bg,
+          "--button-bot": base.button_bot,
+          "--border-light": base.border_light,
+          "--border-mid": base.border_mid,
+          "--border-dark": base.border_dark,
+          "--ink-primary": base.ink_primary,
+          "--ink-secondary": base.ink_secondary,
+          "--ink-disabled": base.ink_disabled,
+          "--wm-btn-border": base.wm_btn_border,
+          "--wm-btn-top": base.wm_btn_top,
+          "--wm-btn-bot": base.wm_btn_bot,
+          "--wm-inact-border": base.wm_inact_border,
+          "--wm-inact-top": base.wm_inact_top,
+          "--wm-inact-bot": base.wm_inact_bot,
+          "--close-hover-top": base.close_hover_top,
+          "--close-hover-bot": base.close_hover_bot,
+          "--title-gloss": base.title_gloss,
+          "--title-gloss-soft": base.title_gloss_soft,
+          "--title-text-shadow": base.title_text_shadow,
+          "--win-shadow": base.win_shadow,
+          "--win-shadow-soft": base.win_shadow_soft,
+          "--inset-shadow": base.inset_shadow,
+          "--button-inner-shade": base.button_inner_shade,
+          "--active-dark": d.indigo.dark,
+          "--active-primary": d.indigo.primary,
+          "--active-blend": d.indigo.blend,
+          "--active-soft-top": d.indigo.softTop,
+          "--active-soft-bot": d.indigo.softBot,
+          "--active-text": d.indigo.text,
+          "--inactive-dark": d.sappan.dark,
+          "--inactive-primary": d.sappan.primary,
+          "--inactive-blend": d.sappan.blend,
+          "--inactive-header": base.inactive_header,
+          "--inactive-text": d.sappan.text,
+          "--titlebar-inlay": d.sophora.primary,
+          "--inactive-inlay": d.gallnut.mid,
+          "--btn-primary-top": primaryBtn.top,
+          "--btn-primary-mid": primaryBtn.mid,
+          "--btn-primary-bot": primaryBtn.bot,
+          "--btn-primary-text": primaryBtn.text,
+          "--hover-accent": hoverAccent,
+          "--hover-ring": d.onion.hoverRing,
+          "--focus-accent": focusAccent,
+          "--focus-ring": d.onion.ring,
+          "--tab-accent": d.sophora.primary,
+          "--check-top": toggle.top,
+          "--check-mid": toggle.mid,
+          "--check-bot": toggle.bot,
+          "--check-fg": toggle.fg,
+          "--slider-fill-start": sliderFill.start,
+          "--slider-fill-end": sliderFill.end,
+          "--progress-fill-start": progressFill.start,
+          "--progress-fill-end": progressFill.end,
+          "--unfocused-top": base.gallnut_wash_top,
+          "--unfocused-bot": base.gallnut_wash_bot,
+          "--unfocused-border": base.gallnut_wash_border,
+          "--scroll-trough": base.gallnut_trough,
+          "--scroll-hover": hoverAccent,
+          "--urgent-accent": d.sophora.primary,
+          "--sophora-dark-text": d.sophora.textDark,
+          "--link": base.link,
+          "--visited": base.visited,
+          "--positive": base.positive,
+          "--neutral": base.neutral,
+          "--negative": base.negative
+        }
+      };
+    }
+
+    // =========================================================================
+    // Render Top Controls
+    // =========================================================================
+    function renderControls() {
+      const dbWrap = document.getElementById("darkbase-controls");
+      dbWrap.innerHTML = Object.values(DARK_BASES).map((b) => {
+        const active = b.id === state.darkBaseId;
+        return `
+          <button
+            type="button"
+            data-darkbase="${b.id}"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+              active
+                ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+                : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
+            }"
+          >
+            <span class="w-3 h-3 rounded-sm border border-black/25 shrink-0" style="background:${b.swatch}"></span>
+            <span>${b.name}</span>
+          </button>
+        `;
+      }).join("");
+
+      const dWrap = document.getElementById("dist-controls");
+      dWrap.innerHTML = DISTRIBUTIONS.map((d) => {
+        const active = d.id === state.distId;
+        return `
+          <button
+            type="button"
+            data-dist="${d.id}"
+            class="px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+              active
+                ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+                : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
+            }"
+          >${d.recommended ? "★ " : ""}${d.name}</button>
+        `;
+      }).join("");
+
+      const lWrap = document.getElementById("layout-controls");
+      lWrap.innerHTML = LAYOUTS.map((l) => {
+        const active = l.id === state.layout;
+        return `
+          <button
+            type="button"
+            data-layout="${l.id}"
+            class="px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+              active
+                ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+                : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
+            }"
+          >${l.label}</button>
+        `;
+      }).join("");
+
+      dbWrap.querySelectorAll("[data-darkbase]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.darkBaseId = btn.dataset.darkbase;
+          renderAll();
+        });
+      });
+      dWrap.querySelectorAll("[data-dist]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.distId = btn.dataset.dist;
+          renderAll();
+        });
+      });
+      lWrap.querySelectorAll("[data-layout]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.layout = btn.dataset.layout;
+          renderAll();
+        });
+      });
+    }
+
+    // =========================================================================
+    // Render Dynamic Role Strip ("Where Each Dye Lives")
+    // =========================================================================
+    function renderRoleStrip() {
+      const dist = getDistribution();
+      document.getElementById("role-strip-caption").textContent = dist.summary;
+
+      const wrap = document.getElementById("role-strip");
+      wrap.innerHTML = DYE_META.map((m) => {
+        const lHex = DYES.light[m.key].primary;
+        const dHex = DYES.dark[m.key].primary || DYES.dark[m.key].bright;
+        return `
+          <div class="rounded-md border border-[var(--border)] bg-[var(--background)] overflow-hidden flex flex-col">
+            <div class="h-5 flex">
+              <button type="button" data-copy="${lHex}" title="Copy Light ${lHex}" class="flex-1 cursor-pointer" style="background:${lHex}"></button>
+              <button type="button" data-copy="${dHex}" title="Copy Dark ${dHex}" class="flex-1 cursor-pointer" style="background:${dHex}"></button>
+            </div>
+            <div class="px-2.5 py-2 flex-1 flex flex-col gap-1">
+              <div class="flex items-baseline justify-between gap-1">
+                <span class="text-xs font-semibold">${m.name} <span class="font-normal text-[var(--muted-foreground)]">${m.kr}</span></span>
+                <button type="button" data-copy="${lHex}" class="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">${lHex}</button>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-snug">${dist.roles[m.key]}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-copy]").forEach((el) => {
+        el.addEventListener("click", () => copyHex(el.dataset.copy));
+      });
+    }
+
+    // =========================================================================
+    // Tab Bodies inside Active Window
+    // =========================================================================
+    function renderTabBody(modeId) {
+      const tab = state.activeTabs[modeId];
+      const base = getBase(modeId);
+      const d = DYES[modeId];
+      const val = state.sliderValues[modeId];
+
+      if (tab === "widgets") {
+        return `
+          <div class="space-y-3">
+            <!-- Buttons row: shows Primary, Default, Hovered (Onion border!), Pressed, Disabled -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" class="plastique-btn-primary">Apply Palette</button>
+              <button type="button" class="plastique-btn">Default</button>
+              <button type="button" class="plastique-btn is-demo-hover">Hovered</button>
+              <button type="button" class="plastique-btn is-pressed">Pressed</button>
+              <button type="button" class="plastique-btn" disabled>Disabled</button>
+            </div>
+
+            <!-- Focused Input + ComboBox -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex flex-col gap-1 text-xs" style="color:var(--ink-secondary)">
+                <span>Focused Input (Onion Skin ring)</span>
+                <input type="text" class="plastique-input is-demo-focus" value="Natural silk dye theme" />
+              </label>
+              <label class="flex flex-col gap-1 text-xs" style="color:var(--ink-secondary)">
+                <span>ComboBox / Dropdown</span>
+                <select class="plastique-input cursor-pointer">
+                  <option>${getDistribution().name}</option>
+                  <option>Smooth Plastique 3D</option>
+                  <option>Whistler 2-Zone Titlebar</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Checks/Radios (Dancheong Pine in Balanced) + Filled Slider & Silk Progress -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-0.5">
+              <div class="kde-groove-box px-2.5 py-2 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-xs" style="color:var(--ink-primary)">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" class="plastique-check" checked />
+                  <span>Enabled</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" class="plastique-check" />
+                  <span>Optional</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="r-${modeId}" class="plastique-radio" checked />
+                  <span>Active</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="r-${modeId}" class="plastique-radio" />
+                  <span>Alt</span>
+                </label>
+              </div>
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs shrink-0" style="color:var(--ink-secondary)">Depth</span>
+                  <div class="plastique-range-wrap flex-1">
+                    <div class="plastique-range-track">
+                      <div data-range-fill="${modeId}" class="plastique-range-fill" style="width:${val}%"></div>
+                    </div>
+                    <input type="range" min="15" max="100" value="${val}" data-slider="${modeId}" class="plastique-range" />
+                  </div>
+                  <span data-slider-out="${modeId}" class="text-xs font-mono tabular-nums w-8 text-right">${val}%</span>
+                </div>
+                <div class="plastique-progress-track" aria-label="Progress preview">
+                  <div data-progress="${modeId}" class="plastique-progress-fill" style="width:${val}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- List View with Indigo Focused, Gallnut Unfocused & 16px Plastique Scrollbar -->
+            <div class="flex rounded-[3px] overflow-hidden" style="border:1px solid var(--border-dark);background:var(--view-bg);box-shadow:inset 0 1px 2px var(--inset-shadow)">
+              <div class="flex-1 min-w-0 text-xs">
+                <div class="px-2.5 py-1.5 flex items-center justify-between gap-2" style="background:var(--view-bg)">
+                  <span class="truncate">hanok-smooth-chrome.kvconfig</span>
+                  <span class="font-mono shrink-0" style="color:var(--ink-secondary)">Normal</span>
+                </div>
+                <div class="px-2.5 py-1.5 flex items-center justify-between gap-2" style="background:var(--active-primary);color:var(--active-text)">
+                  <span class="font-medium truncate">natural-dyes-palette.json</span>
+                  <span class="font-mono shrink-0">Indigo Focus</span>
+                </div>
+                <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 kde-row-unfocused">
+                  <span class="truncate">whistler-titlebar.qml</span>
+                  <span class="font-mono shrink-0" style="color:var(--ink-secondary)">Gallnut Wash</span>
+                </div>
+                <div class="px-2.5 py-1.5 flex items-center justify-between gap-2" style="background:var(--view-alt)">
+                  <span class="truncate">dancheong-toggles.svg</span>
+                  <span class="font-mono shrink-0" style="color:var(--ink-secondary)">Alt Row</span>
+                </div>
+              </div>
+              <!-- 16px Plastique Scrollbar -->
+              <div class="plastique-scrollbar" aria-hidden="true">
+                <div class="plastique-scroll-arrow">
+                  <svg width="7" height="5" viewBox="0 0 7 5"><path d="M3.5 0.5L6.5 4.5H0.5Z" fill="currentColor"/></svg>
+                </div>
+                <div class="flex-1 flex flex-col justify-start p-[1px]">
+                  <div class="plastique-scroll-thumb h-12 mt-1">
+                    <div class="grip-grid">
+                      ${'<span class="grip-dot"></span>'.repeat(9)}
+                    </div>
+                  </div>
+                </div>
+                <div class="plastique-scroll-arrow bottom">
+                  <svg width="7" height="5" viewBox="0 0 7 5"><path d="M3.5 4.5L0.5 0.5H6.5Z" fill="currentColor"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Semantic row + Tooltip with Sophora edge -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <a href="#link" onclick="return false" class="underline font-medium" style="color:var(--link)">Link</a>
+                <a href="#visited" onclick="return false" class="underline" style="color:var(--visited)">Visited</a>
+                <span class="font-medium inline-flex items-center gap-1" style="color:var(--positive)">
+                  <span class="w-2 h-2 rounded-full" style="background:var(--positive)"></span>Dancheong
+                </span>
+                <span class="font-medium inline-flex items-center gap-1" style="color:var(--neutral)">
+                  <span class="w-2 h-2 rounded-full" style="background:var(--neutral)"></span>Onion
+                </span>
+                <span class="font-medium inline-flex items-center gap-1" style="color:var(--negative)">
+                  <span class="w-2 h-2 rounded-full" style="background:var(--negative)"></span>Sappan
+                </span>
+              </div>
+              <div class="kde-tooltip px-2 py-1 text-xs">
+                Sophora tooltip marker
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === "palette") {
+        return `
+          <div class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${[
+                ["View", base.view_bg],
+                ["Window", base.window_bg],
+                ["Trough", base.gallnut_trough],
+                ["Button", base.button_bg]
+              ].map(([name, hx]) => `
+                <button type="button" data-copy="${hx}" class="rounded-[3px] overflow-hidden text-left cursor-pointer" style="border:1px solid var(--border-dark)">
+                  <div class="h-10" style="background:${hx}"></div>
+                  <div class="px-2 py-1" style="background:var(--view-bg);color:var(--ink-primary)">
+                    <div class="font-semibold">${name}</div>
+                    <div class="font-mono" style="color:var(--ink-secondary)">${hx}</div>
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+              ${[
+                ["Indigo", d.indigo.primary, d.indigo.text],
+                ["Sappan", d.sappan.primary, d.sappan.text],
+                ["Onion", d.onion.primary, d.onion.text],
+                ["Sophora", d.sophora.primary, d.sophora.textDark],
+                ["Gallnut", d.gallnut.primary, base.id === "light" ? "#F5F1E8" : "#F3EDE0"],
+                ["Dancheong", d.dancheong.primary, d.dancheong.text]
+              ].map(([name, bg, fg]) => `
+                <button type="button" data-copy="${bg}" class="rounded-[3px] px-2 py-2.5 text-center font-semibold cursor-pointer" style="background:${bg};color:${fg};border:1px solid var(--border-dark)">
+                  <div>${name}</div>
+                  <div class="font-mono font-normal opacity-90">${bg}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // Window Controls tab
+      return `
+        <div class="space-y-3 text-xs">
+          <p style="color:var(--ink-secondary)">
+            Smooth two-zone titlebars with a subtle <strong>Sophora Gold</strong> inlay hairline on active windows, <strong>Gallnut</strong> hairline on inactive windows, and <strong>Sappan</strong> close-button hover:
+          </p>
+          <div class="space-y-2">
+            <div class="rounded-[4px] overflow-hidden" style="border:1px solid var(--active-dark)">
+              <div class="kde-title-active px-2.5 py-1.5 flex items-center justify-between">
+                <span class="font-semibold">Active Titlebar (Indigo + Sophora Inlay)</span>
+                <div class="flex items-center gap-1">
+                  <span class="kde-wm-btn" title="Minimize">${wmIcon("min")}</span>
+                  <span class="kde-wm-btn" title="Maximize">${wmIcon("max")}</span>
+                  <span class="kde-wm-btn kde-wm-btn-close is-demo-hover" title="Close (hover preview)">${wmIcon("close")}</span>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-[4px] overflow-hidden" style="border:1px solid var(--inactive-dark)">
+              <div class="kde-title-inactive px-2.5 py-1.5 flex items-center justify-between">
+                <span class="font-medium">Inactive Titlebar (Sappan + Gallnut Inlay)</span>
+                <div class="flex items-center gap-1">
+                  <span class="kde-wm-btn-inactive">${wmIcon("min")}</span>
+                  <span class="kde-wm-btn-inactive">${wmIcon("max")}</span>
+                  <span class="kde-wm-btn-inactive">${wmIcon("close")}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="kde-groove-box p-2 text-center">
+              <div class="font-semibold mb-0.5">Active Strip</div>
+              <span class="font-mono" style="color:var(--ink-secondary)">Sophora Gold</span>
+            </div>
+            <div class="kde-groove-box p-2 text-center">
+              <div class="font-semibold mb-0.5">Close Hover</div>
+              <span class="font-mono" style="color:var(--negative)">Sappan Red</span>
+            </div>
+            <div class="kde-groove-box p-2 text-center">
+              <div class="font-semibold mb-0.5">Chrome</div>
+              <span class="font-mono" style="color:var(--ink-secondary)">Smooth 3D</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Render Side-by-Side Smooth Desktop Previews
+    // =========================================================================
+    function renderPreviews() {
+      const grid = document.getElementById("preview-grid");
+      const modesToShow = state.layout === "both" ? ["light", "dark"] : [state.layout];
+
+      grid.className = modesToShow.length === 1
+        ? "grid grid-cols-1 gap-5 max-w-3xl mx-auto w-full"
+        : "grid grid-cols-1 xl:grid-cols-2 gap-5";
+
+      grid.innerHTML = modesToShow.map((modeId) => {
+        const base = getBase(modeId);
+        const dist = getDistribution();
+        const activeTab = state.activeTabs[modeId];
+
+        return `
+          <article class="kde-pane rounded-xl border border-[var(--border)] overflow-hidden shadow-sm flex flex-col" data-mode="${modeId}">
+            <!-- Pane label header -->
+            <div class="bg-[var(--card)] border-b border-[var(--border)] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${base.window_bg};border:1px solid ${base.border_dark}"></span>
+                <span class="text-sm font-semibold">${base.label} — ${base.subtitle}</span>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">${dist.name}</span>
+            </div>
+
+            <!-- Simulated KDE Plasma 6 Desktop -->
+            <div class="kde-desktop p-3 sm:p-4 flex flex-col gap-3 flex-1 justify-between">
+              <div class="relative pt-2">
+                <!-- Inactive Background Window -->
+                <div class="kde-win-inactive mx-4 sm:mx-6 -mb-3 pb-3" aria-label="Inactive window preview">
+                  <div class="kde-title-inactive px-2.5 py-1 flex items-center justify-between text-xs">
+                    <span class="font-medium truncate">Dolphin — ~/Projects/natural-dyes-kde-theme</span>
+                    <div class="flex items-center gap-1 shrink-0 ml-2">
+                      <span class="kde-wm-btn-inactive">${wmIcon("min")}</span>
+                      <span class="kde-wm-btn-inactive">${wmIcon("max")}</span>
+                      <span class="kde-wm-btn-inactive">${wmIcon("close")}</span>
+                    </div>
+                  </div>
+                  <div class="px-3 py-1 text-xs flex items-center gap-3" style="background-color:var(--inactive-header);color:var(--ink-secondary);border-bottom:1px solid var(--border-mid)">
+                    <span>File</span><span>View</span><span>Go</span><span>Tools</span>
+                  </div>
+                </div>
+
+                <!-- Active Foreground Window -->
+                <div class="kde-win-active relative z-10" aria-label="Active window preview">
+                  <!-- Smooth Whistler 2-zone active titlebar + Sophora inlay -->
+                  <div class="kde-title-active px-2.5 py-1.5 flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-4 h-4 rounded-[3px] shrink-0 inline-flex items-center justify-center font-bold" style="background:var(--urgent-accent);color:var(--sophora-dark-text);border:1px solid var(--active-dark)">색</span>
+                      <span class="font-semibold truncate">System Settings — Natural Dyes</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0 ml-2">
+                      <button type="button" class="kde-wm-btn" title="Minimize">${wmIcon("min")}</button>
+                      <button type="button" class="kde-wm-btn" title="Maximize">${wmIcon("max")}</button>
+                      <button type="button" class="kde-wm-btn kde-wm-btn-close" title="Close">${wmIcon("close")}</button>
+                    </div>
+                  </div>
+
+                  <!-- Smooth Menubar -->
+                  <div class="kde-menubar px-2.5 py-1 flex flex-wrap items-center gap-3 text-xs">
+                    <span>File</span><span>Edit</span><span>View</span><span>Theme</span><span>Help</span>
+                  </div>
+
+                  <!-- Smooth Toolbar -->
+                  <div class="kde-toolbar px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" class="plastique-btn !py-0.5 !px-2">← Back</button>
+                      <button type="button" class="plastique-btn !py-0.5 !px-2">Save</button>
+                    </div>
+                    <span class="text-xs font-mono px-2 py-0.5 rounded-[3px]" style="background:var(--view-alt);color:var(--ink-secondary);border:1px solid var(--border-mid)">
+                      ${base.window_bg} chrome · ${base.view_bg} view
+                    </span>
+                  </div>
+
+                  <!-- Window Content with Attached Plastique Tabs (Sophora top stripe!) -->
+                  <div class="p-3" style="background-color:var(--window-bg)">
+                    <div class="flex items-end gap-1 px-0.5">
+                      ${[
+                        ["widgets", "Widgets"],
+                        ["palette", "All 6 Dyes"],
+                        ["controls", "Titlebars"]
+                      ].map(([id, label]) => `
+                        <button
+                          type="button"
+                          data-pane-mode="${modeId}"
+                          data-pane-tab="${id}"
+                          class="plastique-tab ${activeTab === id ? "is-active" : ""}"
+                        >${label}</button>
+                      `).join("")}
+                    </div>
+                    <div class="plastique-tab-panel p-3">
+                      ${renderTabBody(modeId)}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Smooth Plasma Panel with Indigo active, Sappan open, Sophora urgent -->
+              <div class="kde-panel -mx-3 sm:-mx-4 -mb-3 sm:-mb-4 px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <button type="button" class="kde-task-btn px-2 py-1 font-semibold inline-flex items-center gap-1.5 shrink-0">
+                    <span class="inline-flex items-center gap-0.5" aria-hidden="true">
+                      <span class="w-1.5 h-3 rounded-[1px]" style="background:var(--active-primary)"></span>
+                      <span class="w-1.5 h-3 rounded-[1px]" style="background:var(--inactive-primary)"></span>
+                      <span class="w-1.5 h-3 rounded-[1px]" style="background:var(--urgent-accent)"></span>
+                    </span>
+                    <span>Menu</span>
+                  </button>
+                  <button type="button" class="kde-task-btn active px-2 py-1 truncate">
+                    Settings
+                  </button>
+                  <button type="button" class="kde-task-btn inactive-open px-2 py-1 truncate hidden sm:inline-block">
+                    Dolphin
+                  </button>
+                  <button type="button" class="kde-task-btn urgent px-2 py-1 truncate hidden sm:inline-block" title="Window demanding attention (Sophora)">
+                    Konsole •
+                  </button>
+                </div>
+                <div class="flex items-center gap-2 shrink-0" style="color:var(--ink-secondary)">
+                  <span class="w-2 h-2 rounded-full" style="background:var(--positive)" title="Dancheong: Connected"></span>
+                  <span class="font-mono tabular-nums font-medium" style="color:var(--ink-primary)">15:52</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Apply all scoped CSS custom properties safely via DOM API
+      grid.querySelectorAll(".kde-pane").forEach((pane) => {
+        const { vars } = getPaneTokens(pane.dataset.mode);
+        Object.entries(vars).forEach(([k, v]) => {
+          pane.style.setProperty(k, v);
+        });
+      });
+
+      // Bind tabs
+      grid.querySelectorAll("[data-pane-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTabs[btn.dataset.paneMode] = btn.dataset.paneTab;
+          renderPreviews();
+        });
+      });
+
+      // Bind range slider synced to filled track + progress bar
+      grid.querySelectorAll("[data-slider]").forEach((input) => {
+        input.addEventListener("input", () => {
+          const m = input.dataset.slider;
+          const v = Number(input.value);
+          state.sliderValues[m] = v;
+          const out = grid.querySelector(`[data-slider-out="${m}"]`);
+          const fill = grid.querySelector(`[data-range-fill="${m}"]`);
+          const bar = grid.querySelector(`[data-progress="${m}"]`);
+          if (out) out.textContent = `${v}%`;
+          if (fill) fill.style.width = `${v}%`;
+          if (bar) bar.style.width = `${v}%`;
+        });
+      });
+
+      // Bind swatch copy inside tab bodies
+      grid.querySelectorAll("[data-copy]").forEach((el) => {
+        el.addEventListener("click", () => copyHex(el.dataset.copy));
+      });
+    }
+
+    // =========================================================================
+    // Render Live Swatch & WCAG Contrast Audit
+    // =========================================================================
+    function renderAudit() {
+      const wrap = document.getElementById("audit-grid");
+      const modesToShow = state.layout === "both" ? ["light", "dark"] : [state.layout];
+
+      wrap.className = modesToShow.length === 1
+        ? "grid grid-cols-1 gap-5"
+        : "grid grid-cols-1 xl:grid-cols-2 gap-5";
+
+      wrap.innerHTML = modesToShow.map((modeId) => {
+        const base = getBase(modeId);
+        const d = DYES[modeId];
+        const { primaryBtn } = getPaneTokens(modeId);
+
+        const groups = [
+          {
+            title: "Surfaces & Troughs",
+            items: [
+              ["view_bg", base.view_bg],
+              ["view_alt", base.view_alt],
+              ["window_bg", base.window_bg],
+              ["header_bg", base.header_bg],
+              ["button_bg", base.button_bg],
+              ["gallnut_trough", base.gallnut_trough]
+            ]
+          },
+          {
+            title: "Ink & Borders",
+            items: [
+              ["ink_primary", base.ink_primary],
+              ["ink_secondary", base.ink_secondary],
+              ["ink_disabled", base.ink_disabled],
+              ["border_light", base.border_light],
+              ["border_mid", base.border_mid],
+              ["border_dark", base.border_dark]
+            ]
+          },
+          {
+            title: "Primary Dye Pair",
+            items: [
+              ["indigo_dark", d.indigo.dark],
+              ["indigo_primary", d.indigo.primary],
+              ["indigo_blend", d.indigo.blend],
+              ["sappan_dark", d.sappan.dark],
+              ["sappan_primary", d.sappan.primary],
+              ["sappan_blend", d.sappan.blend]
+            ]
+          },
+          {
+            title: "Supporting 4 Dyes",
+            items: [
+              ["onion_primary", d.onion.primary],
+              ["onion_bright", d.onion.bright],
+              ["sophora_primary", d.sophora.primary],
+              ["gallnut_wash", base.gallnut_wash_bot],
+              ["dancheong_primary", d.dancheong.primary],
+              ["visited", base.visited]
+            ]
+          }
+        ];
+
+        const checks = [
+          ["ink_primary on view_bg", base.ink_primary, base.view_bg],
+          ["ink_primary on window_bg", base.ink_primary, base.window_bg],
+          ["ink_secondary on window_bg", base.ink_secondary, base.window_bg],
+          ["active_text on indigo left", d.indigo.text, d.indigo.blend],
+          ["active_text on indigo mid", d.indigo.text, d.indigo.primary],
+          ["inactive_text on sappan left", d.sappan.text, d.sappan.blend],
+          ["inactive_text on sappan mid", d.sappan.text, d.sappan.primary],
+          ["primary button text", primaryBtn.text, primaryBtn.mid],
+          ["link on view_bg", base.link, base.view_bg],
+          ["dancheong on view_bg", base.positive, base.view_bg],
+          ["onion on view_bg", base.neutral, base.view_bg],
+          ["sappan err on view_bg", base.negative, base.view_bg]
+        ];
+
+        return `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+              <h3 class="text-sm font-semibold">${base.label} — ${base.subtitle}</h3>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${getDistribution().name}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${groups.map((g) => `
+                <div class="space-y-1.5">
+                  <div class="text-xs font-medium text-[var(--muted-foreground)]">${g.title}</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    ${g.items.map(([name, hx]) => `
+                      <button
+                        type="button"
+                        data-copy="${hx}"
+                        title="Click to copy ${hx}"
+                        class="flex items-center gap-2 p-1.5 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors text-left cursor-pointer min-w-0"
+                      >
+                        <span class="w-5 h-5 rounded shrink-0 border border-black/15" style="background:${hx}"></span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block text-xs font-medium truncate">${name}</span>
+                          <span class="block text-xs font-mono text-[var(--muted-foreground)]">${hx}</span>
+                        </span>
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="pt-1">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Contrast Checks</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                ${checks.map(([label, fg, bg]) => {
+                  const r = contrastRatio(fg, bg);
+                  const badge = wcagBadge(r);
+                  return `
+                    <div class="flex items-center justify-between gap-2 px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-xs min-w-0">
+                      <span class="inline-flex items-center gap-1.5 min-w-0">
+                        <span class="px-1.5 py-0.5 rounded font-semibold shrink-0 border border-black/10" style="background:${bg};color:${fg}">Aa</span>
+                        <span class="truncate text-[var(--muted-foreground)]">${label}</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 shrink-0 font-mono tabular-nums">
+                        <span>${r.toFixed(2)}:1</span>
+                        <span class="px-1 py-0.2 rounded border text-xs font-sans font-semibold ${badge.tone}">${badge.label}</span>
+                      </span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-copy]").forEach((el) => {
+        el.addEventListener("click", () => copyHex(el.dataset.copy));
+      });
+    }
+
+    // =========================================================================
+    // Render All
+    // =========================================================================
+    function renderAll() {
+      renderControls();
+      renderRoleStrip();
+      renderPreviews();
+      renderAudit();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

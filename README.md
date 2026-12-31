@@ -83,6 +83,8 @@ natural-dyes-kde-theme/
 ├── chrome-theme/
 │   ├── natural-dyes-light/                        # Unpacked MV3 Chrome theme (Light)
 │   └── natural-dyes-dark/                         # Unpacked MV3 Chrome theme (Dark)
+├── docs/
+│   └── palette-prototype.html                     # Interactive palette prototype workbench
 └── scripts/
     ├── build_color_schemes.py
     ├── build_kvantum.py
